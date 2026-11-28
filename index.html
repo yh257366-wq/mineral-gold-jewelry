@@ -2498,7 +2498,9 @@ async function finalizeOrder(order, mode) {
         : "ההזמנה נשלחה בהצלחה!";
 
     const payStatus = mode === 'paid' || mode === 'voucher' ? 'V' : 'X';
-    const payMethod = mode === 'paid' ? 'אשראי' : mode === 'voucher' ? 'שובר מתנה' : '';
+    const usedVoucher = !!order.couponCode && order.balanceAfter !== null && order.balanceAfter !== undefined;
+    const payMethod = mode === 'paid' ? (usedVoucher ? 'אשראי + שובר' : 'אשראי')
+        : mode === 'voucher' ? 'שובר מתנה' : '';
     const sheetNotes = (mode === 'unverified' ? '⚠ אשראי - התשלום לא אומת, לבדוק בסמיט. ' : '') + (order.couponWarning ? order.couponWarning + ' ' : '') + order.notes;
     const formData = new FormData();
     formData.append("order_id", order.orderId);
