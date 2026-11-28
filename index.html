@@ -386,6 +386,20 @@ input[type=number].qty-input { -moz-appearance: textfield; }
                             </select>
                         </div>
                         
+                                                <div class="pt-2 no-print">
+                            <label for="coupon-input" class="block text-xs font-bold text-stone-700 mb-2">יש לך קוד קופון או שובר מתנה?</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="coupon-input" maxlength="20" dir="ltr" autocomplete="off" placeholder="MG-XXXX-XXXX" oninput="onCouponTyping()" onkeydown="if(event.key==='Enter'){event.preventDefault();applyCoupon();}" class="flex-1 min-w-0 border border-stone-300 p-3 rounded-xl bg-white text-sm uppercase focus:border-stone-900 focus:outline-none">
+                                <button type="button" id="coupon-apply" onclick="applyCoupon()" class="bg-stone-900 hover:bg-black text-white text-xs font-medium px-5 rounded-xl btn-animate">החל</button>
+                                <button type="button" id="coupon-remove" onclick="removeCoupon()" class="hidden bg-stone-100 text-stone-800 text-xs font-medium px-4 rounded-xl border border-stone-200 btn-animate">הסר</button>
+                            </div>
+                            <p id="coupon-message" class="text-xs mt-2 text-stone-700" aria-live="polite"></p>
+                        </div>
+                        <div id="coupon-row" class="hidden flex justify-between text-sm font-bold text-red-600">
+                            <span id="coupon-row-label">הנחת קוד:</span>
+                            <span id="coupon-row-value" dir="ltr"></span>
+                        </div>
+
                         <div class="flex justify-between text-lg font-bold pt-4 border-t border-stone-100">
                             <span>לתשלום סופי:</span>
                             <span class="text-emerald-800" id="checkout-total">0 ₪</span>
@@ -435,7 +449,7 @@ input[type=number].qty-input { -moz-appearance: textfield; }
 <textarea id="form-notes" rows="4" maxlength="800" class="w-full border border-stone-300 p-3 rounded-xl bg-white text-sm" placeholder="למשל: המבנה מתכשיט אחד, האבנים מתכשיט אחר, שינוי אורך או צבע, או כל הערה אחרת הקשורה להזמנה..."></textarea>
                         </div>
                         
-                        <div>
+                      <div id="payment-method-block">
     <label class="block text-xs font-bold text-stone-600 mb-2">אופן תשלום *</label>
     <div class="space-y-2">
         <label class="flex items-start gap-3 bg-white border border-stone-300 rounded-xl p-3 cursor-pointer">
@@ -758,6 +772,13 @@ input[type=number].qty-input { -moz-appearance: textfield; }
         <section>
             <h2 class="font-bold text-stone-900 mb-1">5. החזר כספי</h2>
             <p>הכסף יוחזר תוך 14 ימים מהודעת הביטול. אם חלים דמי ביטול, הם יופחתו מהסכום.</p>
+        </section>
+
+                <section>
+            <h2 class="font-bold text-stone-900 mb-1">6. קופונים ושוברי מתנה</h2>
+            <p>ניתן להשתמש בקוד אחד בלבד בכל הזמנה, עד מועד התוקף שלו.<br>
+            <strong>קופון הנחה באחוזים:</strong> לקנייה אחת. ההנחה חלה על מחיר הבסיס המוצג באתר (אלא אם צוין בקופון אחרת), ללא שדרוגים ומשלוח.<br>
+            <strong>שובר מתנה:</strong> חל על כל סכום ההזמנה, כולל שדרוגים ומשלוח. יתרה שלא נוצלה נשמרת לקנייה הבאה.</p>
         </section>
 
         <section class="bg-stone-50 border border-stone-100 rounded-xl p-4">
@@ -1997,6 +2018,7 @@ ${qtyHtml}
                 container.innerHTML = `<p class="text-stone-400 text-center py-12 text-sm">עגלת הקניות ריקה.</p>`;
                 document.getElementById('checkout-subtotal').innerText = "0 ₪";
                 document.getElementById('checkout-total').innerText = "0 ₪";
+                renderCoupon(null);
                 return;
             }
             
@@ -2088,7 +2110,9 @@ updateTotal();
             const shippingSelector = document.getElementById('shipping-selector');
 const shippingVal = shippingSelector.value !== "" ? parseInt(shippingSelector.value) : 0;
             
-            document.getElementById('checkout-total').innerText = (subtotal + shippingVal) + " ₪";
+            const calc = couponCalc(shippingVal);
+            renderCoupon(calc);
+            document.getElementById('checkout-total').innerText = (calc ? calc.total : subtotal + shippingVal) + " ₪";
         }
 
      function printSummaryPage() {
@@ -2214,6 +2238,133 @@ window.addEventListener('load', function () {
 });
        const ORDER_RETURN_URL = "https://mineral-gold.co.il/";
 
+// חישוב ההנחה. אותה פונקציה בדיוק נמצאת בסקריפט התשלום ובאתר.
+// lines: [{base, listBase, extra}]  (base = מחיר בסיס × כמות, extra = שדרוגים × כמות)
+function computeCoupon(coupon, lines, shipping) {
+  var perLine = lines.map(function () { return 0; });
+  var base = 0, listBase = 0, total = shipping;
+  lines.forEach(function (l) { base += l.base; listBase += l.listBase; total += l.base + l.extra; });
+  var discount = 0, perShip = 0;
+
+  if (coupon.type === 'מתנה') {
+    discount = Math.max(0, Math.min(coupon.available, total));
+    var left = discount;
+    lines.forEach(function (l, i) { perLine[i] = Math.min(left, l.base + l.extra); left -= perLine[i]; });
+    perShip = left;
+  } else {
+    // אחוזים: על מחיר הבסיס בלבד, בלי שדרוגים ומשלוח, בעיגול לשקל
+    discount = coupon.fromList
+      ? Math.max(0, base - Math.round(listBase * (100 - coupon.value) / 100))
+      : Math.round(base * coupon.value / 100);
+    var cum = 0, given = 0;
+    lines.forEach(function (l, i) {
+      cum += l.base;
+      var upTo = base ? Math.round(discount * cum / base) : 0;
+      perLine[i] = upTo - given;
+      given = upTo;
+    });
+  }
+  return {
+    discount: discount, total: total - discount, perLine: perLine, perShip: perShip,
+    balanceAfter: coupon.type === 'מתנה' ? coupon.available - discount : null
+  };
+}
+
+// ===== קופונים ושוברים =====
+let appliedCoupon = null;   // הקוד שאושר ע"י השרת
+
+function cartForCoupon() {
+    return cart.map(i => ({
+        base: i.price * i.quantity,
+        listBase: i.originalPrice * i.quantity,
+        extra: i.upgradeVal * i.quantity
+    }));
+}
+
+function couponCalc(shippingVal) {
+    return appliedCoupon && cart.length ? computeCoupon(appliedCoupon, cartForCoupon(), shippingVal) : null;
+}
+
+function setCouponMessage(text, isError) {
+    const el = document.getElementById('coupon-message');
+    el.innerText = text;
+    el.className = 'text-xs mt-2 ' + (isError ? 'text-red-600' : 'text-emerald-800');
+}
+
+function renderCoupon(calc) {
+    const row = document.getElementById('coupon-row');
+    const active = !!(calc && calc.discount > 0);
+    row.classList.toggle('hidden', !active);
+    // כשהשובר מכסה את כל הסכום אין צורך לבחור אמצעי תשלום
+    document.getElementById('payment-method-block').classList.toggle('hidden', !!(calc && calc.total === 0));
+    if (!calc) return;
+    const gift = appliedCoupon.type === 'מתנה';
+    if (active) {
+        document.getElementById('coupon-row-label').innerText = gift ? 'שובר מתנה:' : `קופון ${appliedCoupon.value}% הנחה:`;
+        document.getElementById('coupon-row-value').innerText = '-' + calc.discount + ' ₪';
+    }
+    if (gift) {
+        setCouponMessage(`השובר הוחל. יתרה בשובר: ${appliedCoupon.available} ₪, ולאחר הזמנה זו תישאר: ${calc.balanceAfter} ₪.`);
+    } else if (active) {
+        setCouponMessage('הקופון הוחל. ההנחה על מחיר הבסיס, ללא שדרוגים ומשלוח.');
+    } else {
+        setCouponMessage('מחיר המבצע משתלם יותר, ולכן הקופון לא ינוצל ויישמר לקנייה אחרת.');
+    }
+}
+
+async function applyCoupon() {
+    const input = document.getElementById('coupon-input');
+    const btn = document.getElementById('coupon-apply');
+    const code = input.value.trim();
+    if (!code) { setCouponMessage('אנא הקלידו קוד.', true); return; }
+    if (!cart.length) { setCouponMessage('עגלת הקניות ריקה.', true); return; }
+    btn.disabled = true;
+    btn.innerText = 'בודק...';
+    try {
+        const res = await fetch(PAYMENT_API_URL, { method: "POST", body: JSON.stringify({ action: "check", code }) });
+        const data = await res.json();
+        if (!data.ok) {
+            setCouponMessage(data.userError ? data.error : 'לא הצלחנו לבדוק את הקוד. נסו שוב.', true);
+            return;
+        }
+        appliedCoupon = data.coupon;
+        input.value = data.coupon.code;
+        input.readOnly = true;
+        btn.classList.add('hidden');
+        document.getElementById('coupon-remove').classList.remove('hidden');
+        updateTotal();
+    } catch (err) {
+        console.error('Coupon error:', err);
+        setCouponMessage('לא הצלחנו לבדוק את הקוד. נסו שוב.', true);
+    } finally {
+        btn.disabled = false;
+        btn.innerText = 'החל';
+    }
+}
+
+function onCouponTyping() { setCouponMessage(''); }
+
+function removeCoupon() {
+    appliedCoupon = null;
+    const input = document.getElementById('coupon-input');
+    input.value = '';
+    input.readOnly = false;
+    document.getElementById('coupon-apply').classList.remove('hidden');
+    document.getElementById('coupon-remove').classList.add('hidden');
+    setCouponMessage('');
+    renderCoupon(null);
+    updateTotal();
+}
+
+// שורות ההנחה במייל ובסיכום ההזמנה
+function buildCouponHtml(order) {
+    if (!order.couponCode || !order.discount) return '';
+    const balance = order.balanceAfter === null || order.balanceAfter === undefined ? ''
+        : `<div style="font-size: 12px; color: #57534e;">יתרה שנותרה בשובר: ${order.balanceAfter} ₪</div>`;
+    return `<div style="direction: rtl; text-align: right; padding: 10px 0; margin-bottom: 20px; font-size: 14px; font-weight: 700; color: #b91c1c;">
+        הנחת קוד <span dir="ltr">${order.couponCode}</span>: <span dir="ltr">-${order.discount} ₪</span>${balance}</div>`;
+}
+
 // ===== בניית טבלת הפריטים (למייל ולסיכום) =====
 function buildItemsHtml(items) {
     let html = `<table style="width: 100%; border-collapse: collapse; text-align: right; direction: rtl; margin-bottom: 20px;">`;
@@ -2287,14 +2438,10 @@ function readOrderFromForm() {
     const shippingVal = parseInt(shippingSelector.value) || 0;
     const subtotal = cart.reduce((sum, item) => sum + ((item.price + item.upgradeVal) * item.quantity), 0);
 
-    const payItems = cart.map(i => {
-        let n = i.title;
-        if (i.length !== "לא רלוונטי") n += " | אורך " + i.length;
-        if (i.upgradeVal > 0) n += " | שדרוג: " + (i.upgradeText.includes('גולדפילד') ? 'גולדפילד' : 'כסף 925');
-        return { name: n, quantity: i.quantity, unitPrice: i.price + i.upgradeVal };
-    });
+    const calc = couponCalc(shippingVal);
+    const discount = calc ? calc.discount : 0;
+    const total = subtotal + shippingVal - discount;
     const shippingText = shippingSelector.options[shippingSelector.selectedIndex].text;
-    if (shippingVal > 0) payItems.push({ name: shippingText, quantity: 1, unitPrice: shippingVal });
 
     return {
         orderId: "MG-" + Date.now().toString().slice(-6),
@@ -2306,36 +2453,43 @@ function readOrderFromForm() {
         notes: document.getElementById('form-notes').value.trim() || "אין",
         shippingText,
         shippingVal,
-        total: subtotal + shippingVal,
-        paymentMethod: document.querySelector('input[name="payment-method"]:checked').value,
-        lines: cart.map(i => ({ id: i.id, length: i.length, upgradeVal: i.upgradeVal, upgradeText: i.upgradeText, quantity: i.quantity })),
-        payItems
+        total,
+        couponCode: discount > 0 ? appliedCoupon.code : '',
+        discount,
+        balanceAfter: discount > 0 ? calc.balanceAfter : null,
+        paymentMethod: total === 0 ? 'voucher' : document.querySelector('input[name="payment-method"]:checked').value,
+        lines: cart.map(i => ({ id: i.id, length: i.length, upgradeVal: i.upgradeVal, upgradeText: i.upgradeText, quantity: i.quantity }))
     };
 }
 
 // ===== סיום הזמנה: Sheets + מיילים + דף סיכום =====
-// mode: 'later' (ללא אשראי) | 'paid' (שולם ואומת) | 'unverified' (חזר מהתשלום אך לא אומת)
+// mode: 'voucher' (שובר כיסה הכל) | 'later' (ללא אשראי) | 'paid' (שולם ואומת) | 'unverified' (חזר מהתשלום אך לא אומת)
 async function finalizeOrder(order, mode) {
     const items = orderItems(order);
-    const itemsHtml = buildItemsHtml(items);
+    const itemsHtml = buildItemsHtml(items) + buildCouponHtml(order);
     const itemsText = buildItemsText(items);
 
-    const paymentLabel = mode === 'paid' ? 'שולם באשראי (אומת בסמיט)'
+    const paymentLabel = mode === 'voucher' ? 'שולם במלואו בשובר מתנה'
+        : mode === 'paid' ? 'שולם באשראי (אומת בסמיט)'
         : mode === 'unverified' ? 'אשראי - התשלום לא אומת אוטומטית, לבדוק בסמיט לפי מספר ההזמנה'
         : 'ללא אשראי - ליצור קשר לתשלום (מזומן/העברה)';
-    const notesForRecords = "אמצעי תשלום: " + paymentLabel + (order.notes !== "אין" ? " | הערות: " + order.notes : "");
-    const paymentNote = mode === 'paid'
+    const couponNote = order.couponCode ? ` | קוד: ${order.couponCode}, הנחה: ${order.discount} ₪` : '';
+    const notesForRecords = "אמצעי תשלום: " + paymentLabel + couponNote + (order.couponWarning ? " | " + order.couponWarning : "") + (order.notes !== "אין" ? " | הערות: " + order.notes : "");
+    const paymentNote = mode === 'voucher'
+        ? "ההזמנה שולמה במלואה בשובר המתנה, תודה! ניצור איתך קשר כאשר ההזמנה תהיה מוכנה לאיסוף או למשלוח."
+        : mode === 'paid'
         ? "התשלום התקבל בהצלחה, תודה! ניצור איתך קשר כאשר ההזמנה תהיה מוכנה לאיסוף או למשלוח."
         : mode === 'unverified'
         ? "קיבלנו את הזמנתך ואנחנו בודקים את התשלום. ניצור איתך קשר בהקדם."
         : "ההזמנה נקלטה ללא תשלום באשראי. ניצור איתך קשר בימים הקרובים לתיאום התשלום (במזומן או בהעברה בנקאית).";
-    const titleText = mode === 'paid' ? "התשלום התקבל וההזמנה נקלטה!"
+    const titleText = mode === 'voucher' ? "ההזמנה נקלטה ושולמה בשובר!"
+        : mode === 'paid' ? "התשלום התקבל וההזמנה נקלטה!"
         : mode === 'unverified' ? "קיבלנו את הזמנתך"
         : "ההזמנה נשלחה בהצלחה!";
 
-        const payStatus = mode === 'paid' ? 'V' : 'X';
-    const payMethod = mode === 'paid' ? 'אשראי' : '';
-    const sheetNotes = (mode === 'unverified' ? '⚠ אשראי - התשלום לא אומת, לבדוק בסמיט. ' : '') + order.notes;
+    const payStatus = mode === 'paid' || mode === 'voucher' ? 'V' : 'X';
+    const payMethod = mode === 'paid' ? 'אשראי' : mode === 'voucher' ? 'שובר מתנה' : '';
+    const sheetNotes = (mode === 'unverified' ? '⚠ אשראי - התשלום לא אומת, לבדוק בסמיט. ' : '') + (order.couponWarning ? order.couponWarning + ' ' : '') + order.notes;
     const formData = new FormData();
     formData.append("order_id", order.orderId);
     formData.append("name", order.name);
@@ -2348,6 +2502,10 @@ async function finalizeOrder(order, mode) {
     formData.append("payment_status", payStatus);
     formData.append("payment_method", payMethod);
     formData.append("items", itemsText);
+    if (order.couponCode) {
+        formData.append("coupon_code", order.couponCode);
+        formData.append("discount", order.discount + " ₪");
+    }
 
     try {
         await fetch(CORRECT_GOOGLE_URL, { method: "POST", body: formData, mode: "no-cors" })
@@ -2389,7 +2547,8 @@ async function finalizeOrder(order, mode) {
     document.getElementById('summary-order-id').innerText = order.orderId;
     document.getElementById('print-order-id').innerText = order.orderId;
        document.getElementById('print-payment-status').innerText =
-        mode === 'paid' ? '✓ התשלום התקבל באשראי'
+        mode === 'voucher' ? '✓ שולם בשובר מתנה'
+        : mode === 'paid' ? '✓ התשלום התקבל באשראי'
         : mode === 'unverified' ? 'התשלום בבדיקה, ניצור קשר בהקדם'
         : 'טרם שולם. ניצור קשר לתיאום התשלום (מזומן או העברה בנקאית)'; 
     document.getElementById('summary-table-container').innerHTML = itemsHtml;
@@ -2402,7 +2561,7 @@ async function finalizeOrder(order, mode) {
         <div class="md:col-span-2"><strong>הערות מיוחדות:</strong> ${order.notes}</div>
     `;
     document.getElementById('summary-final-total-row').innerHTML = `
-        <span>${mode === 'paid' ? 'סכום ההזמנה (כולל משלוח):' : 'לתשלום סופי (כולל משלוח):'}</span>
+        <span>${mode === 'paid' || mode === 'voucher' ? 'סכום ההזמנה (כולל משלוח):' : 'לתשלום סופי (כולל משלוח):'}</span>
         <span class="text-xl text-emerald-800 font-black">${order.total} ₪</span>
     `;
     const payBox = document.getElementById('summary-pay-box');
@@ -2412,6 +2571,7 @@ async function finalizeOrder(order, mode) {
     localStorage.removeItem('mineral_silver_cart_v2');
     updateNavCount();
     document.getElementById('order-form').reset();
+    removeCoupon();
     showView('summary');
 }
 
@@ -2427,6 +2587,11 @@ async function handleFormSubmit(e) {
         return;
     }
     if (cart.length === 0) { alert("עגלת הקניות שלך ריקה. אנא הוסף מוצרים לפני ביצוע הזמנה."); return; }
+
+    if (!appliedCoupon && document.getElementById('coupon-input').value.trim()) {
+        alert('הקלדתם קוד אך לא הוחל. לחצו על "החל", או מחקו את הקוד.');
+        return;
+    }
 
     const noticeAccepted = await confirmOrderNotice();
     if (!noticeAccepted) return;
@@ -2453,6 +2618,12 @@ async function handleFormSubmit(e) {
                 window.location.href = data.url;
                 return;
             }
+            if (data.userError) {
+                alert(data.error);
+                submitBtn.innerText = "אישור ושליחת הזמנה";
+                submitBtn.disabled = false;
+                return;
+            }
             throw new Error(data.error || "start failed");
         } catch (err) {
             console.error("שגיאה בפתיחת דף תשלום:", err);
@@ -2464,7 +2635,27 @@ async function handleFormSubmit(e) {
     }
 
     submitBtn.innerText = "מעבד הזמנה... נא לא לסגור את העמוד";
-    await finalizeOrder(order, 'later');
+    // הזמנה עם קוד שלא עוברת דרך סמיט: השרת מאמת ורושם את המימוש
+    if (order.couponCode) {
+        try {
+            const res = await fetch(PAYMENT_API_URL, { method: "POST", body: JSON.stringify({ action: "place", order }) });
+            const data = await res.json();
+            if (!data.ok) {
+                alert(data.userError ? data.error : 'לא הצלחנו לקלוט את ההזמנה. נסו שוב או פנו אלינו.');
+                submitBtn.innerText = "אישור ושליחת הזמנה";
+                submitBtn.disabled = false;
+                return;
+            }
+            Object.assign(order, data.order);
+        } catch (err) {
+            console.error("שגיאה בקליטת הזמנה עם קוד:", err);
+            alert('לא הצלחנו לקלוט את ההזמנה. לפני ניסיון נוסף, פנו אלינו כדי לוודא שהקוד לא נוצל.');
+            submitBtn.innerText = "אישור ושליחת הזמנה";
+            submitBtn.disabled = false;
+            return;
+        }
+    }
+    await finalizeOrder(order, order.paymentMethod === 'voucher' ? 'voucher' : 'later');
     submitBtn.innerText = "אישור ושליחת הזמנה";
     submitBtn.disabled = false;
 }
