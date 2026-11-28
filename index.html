@@ -1368,6 +1368,16 @@ const products = [
 },
 ];
         
+// ===== מוצר בדיקה: מוצג רק בדפדפן שנכנס עם ?test=1 =====
+try {
+    const testParam = new URLSearchParams(location.search).get('test');
+    if (testParam === '1') localStorage.setItem('mg_test', '1');
+    if (testParam === '0') localStorage.removeItem('mg_test');
+    if (localStorage.getItem('mg_test') === '1') {
+        const ring = products.find(p => p.id === 45);
+        products.push({ ...ring, id: 999, title: "מוצר בדיקה", price: 4, originalPrice: 4, desc: "מוצר לבדיקת המערכת בלבד." });
+    }
+} catch (e) { console.error(e); }
        // ===== מבצע חנוכה =====
 const SALE_PERCENT = 8;
 const SALE_END = new Date('2026-12-13T00:00:00+02:00');  // חצות ליל 12→13/12, כלומר 12/12 כולל
