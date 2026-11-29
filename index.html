@@ -1005,6 +1005,18 @@ const products = [
     material: "אבן אוונטורין ירוק טבעית, חוט נחושת כסוף",
     size: "כ-2.8*2 ס\"מ"
 },
+   {
+    id: 55,
+    title: "תליון עין הנמר",
+    price: 80,
+    originalPrice: 100,
+    sku: "055",
+    type: "תליון",
+    img: "https://raw.githubusercontent.com/yh257366-wq/mineral-gold-jewelry/main/images/taliyon-tiger-eye.png",
+    desc: "תליון מרשים מאבן עין הנמר מלוטשת, בגוון חום־זהוב. האבן עטופה בעבודת יד בחוט ליפוף כסוף, ויוצרת מראה חם ואלגנטי.",
+    material: "אבן עין הנמר, חוט נחושת כסוף",
+    size: "כ-1.5*2 ס\"מ"
+}, 
     { id: 5, title: "תליון אמטיסט סגול טבעי", price: 96, originalPrice: 120, sku: "002", type: "תליון", img: "https://raw.githubusercontent.com/yh257366-wq/mineral-gold-jewelry/main/images/taliyon-amethyst-natural.jpg.png", desc: "תליון יפהפה ומיוחד מאבן אמטיסט סגולה טבעית. האבן עטופה בעדינות ובאמנות בחוט ליפוף זהוב, ויוצרת שילוב של יוקרה וטבע.", material: "אבן אמטיסט סגול טבעי, חוט נחושת זהוב", size: "כ-2*3.5 ס\"מ", totalLength: "כ-5.5 ס\"מ" },
     { id: 6, title: "תליון סיטרין", price: 64, originalPrice: 80, sku: "003", type: "תליון", img: "https://raw.githubusercontent.com/yh257366-wq/mineral-gold-jewelry/main/images/taliyon-sitrin.jpg.png", desc: "תליון ייחודי בעל נוכחות קורנת, מאבן סיטרין (Citrine) טבעית גולמית. האבן עטופה בעדינות בחוט ליפוף נחושת כסוף, ויוצרת מראה בוהק ומרהיב במיוחד.", material: "אבן סיטרין טבעית, חוט נחושת כסוף", size: "כ-1.8 ס\"מ" },
     {
@@ -1150,6 +1162,42 @@ const products = [
         earringStoneSize: "1*1.4 ס\"מ",
         totalLength: "כ-4 ס\"מ"
     },
+    {
+    id: 52,
+    title: "עגילים צמודים - חום מדברי",
+    price: 50,
+    originalPrice: 50,
+    sku: "052",
+    type: "עגילים",
+    img: "https://raw.githubusercontent.com/yh257366-wq/mineral-gold-jewelry/main/images/earrings-stud-desert-brown.png",
+    desc: "עגילים צמודים בגווני חום מדברי חמימים, בדוגמה המזכירה נופי מדבר. עיצוב נקי ועדין שמתאים ליום־יום.",
+    material: "קבושון משרף בגוון חום מדברי, בסיס עגיל ממתכת",
+    stoneSize: "12 מ\"מ"
+},
+{
+    id: 53,
+    title: "עגילים צמודים - ורדים",
+    price: 50,
+    originalPrice: 50,
+    sku: "053",
+    type: "עגילים",
+    img: "https://raw.githubusercontent.com/yh257366-wq/mineral-gold-jewelry/main/images/earrings-stud-roses.png",
+    desc: "עגילים צמודים עם ציור ורדים אדומים על רקע כהה. עיצוב קלאסי ומרשים.",
+    material: "קבושון אקרילי מצויר, בסיס עגיל ממתכת",
+    stoneSize: "10 מ\"מ"
+},
+{
+    id: 54,
+    title: "עגילים צמודים - סיגליות",
+    price: 50,
+    originalPrice: 50,
+    sku: "054",
+    type: "עגילים",
+    img: "https://raw.githubusercontent.com/yh257366-wq/mineral-gold-jewelry/main/images/earrings-stud-pansies.png",
+    desc: "עגילים צמודים עם ציור פרחי סיגליות בשלל צבעים. עיצוב עליז ורענן, מלא חיים.",
+    material: "קבושון אקרילי מצויר, בסיס עגיל ממתכת",
+    stoneSize: "12 מ\"מ"
+},
     {
     id: 44,
     title: "צמיד קבושוני רובי בזואיזיט",
@@ -1695,7 +1743,7 @@ if (sku === "040") {
             <p><strong>גודל הקבושון:</strong> ${p.stoneSize}</p>
             <p><strong>מידה:</strong> הטבעת מתכווננת, ניתנת להרחבה ולהקטנה</p>
         `;
-    } else if (sku === "048") {
+    } else if (["048", "052", "053", "054"].includes(sku)) {
         dimensionsHtml = `
             <p><strong>חומרים:</strong> ${material}</p>
             <p><strong>גודל הקבושון:</strong> ${p.stoneSize}</p>
@@ -1837,14 +1885,14 @@ if (sku === "040") {
     }
     
 let upgradeSectionHtml = '';
-    if (["043", "044", "045", "046", "047", "048"].includes(p.sku)) {
+    if (["043", "044", "045", "046", "047", "048", "052", "053", "054"].includes(p.sku)) {
         // בלי שדרוג בינתיים. הרשימה מוסתרת, וערך 0 נשאר כדי שהוספה לעגלה תעבוד
         upgradeSectionHtml = `<select id="detail-upgrade" class="hidden"><option value="0">ללא שדרוג (בסיס)</option></select>`;
     } else {
         // [שדרוג לכסף, שדרוג לגולדפילד] - לפני הנחה
         const upgradeGroups = [
-                        [70, 130,  ["032", "005", "007", "008", "012", "030", "015", "022", "024", "031"]],
-            [80, 145,  ["003", "004", "009", "011", "016", "038", "039"]],
+            [70, 130,  ["032", "005", "007", "008", "012", "030", "015", "022", "024", "031"]],
+            [80, 145,  ["003", "004", "009", "011", "016", "038", "039", "055"]],
             [95, 170,  ["014"]],
             [150, 270, ["006", "010", "013", "017"]],
             [165, 300, ["037"]],
