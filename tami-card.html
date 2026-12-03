@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>חן חן על האיחול</title>
+<style>
+:root{
+  --d1:#6a5590; --d2:#f2a38f; --sky:#fdf3e4; --sky2:#f8d9c4; --ink:#3b2f3f; --soft:#7a6678;
+  --stem:#4f8a5b; --p1:#e8728a; --p2:#f4b183; --p3:#9b7fd1; --core:#ffd45e; --card:#fffaf2;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--d1:#0f0a18;--d2:#3b2145;--sky:#231b2e;--sky2:#3a2a44;--ink:#f6ecf0;--soft:#c9b6c6;--stem:#7cc08a;--card:#2c2338;}
+}
+:root[data-theme="dark"]{--d1:#0f0a18;--d2:#3b2145;--sky:#231b2e;--sky2:#3a2a44;--ink:#f6ecf0;--soft:#c9b6c6;--stem:#7cc08a;--card:#2c2338;}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--sky),var(--sky2));color:var(--ink);
+  font-family:"Heebo","Assistant","Arial Hebrew",Arial,sans-serif;display:flex;flex-direction:column;align-items:center;padding:24px 16px 40px}
+.garden{width:min(440px,100%);height:auto;display:block}
+.stem{fill:none;stroke:var(--stem);stroke-width:5;stroke-linecap:round;stroke-dasharray:200;stroke-dashoffset:200;
+  animation:grow 1.6s ease-out forwards}
+.s2{animation-delay:.35s}.s3{animation-delay:.7s}
+.leaf{fill:var(--stem);transform-box:fill-box;transform-origin:0% 100%;transform:scale(0);animation:pop .6s ease-out forwards}
+.bloom{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pop .9s cubic-bezier(.3,1.5,.5,1) forwards}
+.b1{animation-delay:2.3s}.b2{animation-delay:2.65s}.b3{animation-delay:3s}
+.petal{transform-box:fill-box;transform-origin:center}
+.sway{animation:sway 5s ease-in-out 3.2s infinite alternate;transform-origin:50% 100%}
+.spark{fill:var(--core);opacity:0;animation:twinkle 3s ease-in-out infinite}
+.card{background:var(--card);border-radius:22px;padding:28px 26px;max-width:440px;width:100%;margin-top:6px;
+  box-shadow:0 10px 30px rgba(120,60,90,.14);opacity:0;animation:fade 1s ease-out .4s forwards;text-align:right;line-height:1.9}
+h1{font-size:1.9rem;margin:0 0 10px;font-weight:800}
+p{margin:0 0 12px;font-size:1.08rem;color:var(--ink)}
+.sign{color:var(--soft);margin-top:14px;font-weight:600}
+.press{display:inline-block;margin-top:14px;border:0;background:var(--p1);color:#fff;font:inherit;font-weight:700;
+  padding:10px 20px;border-radius:999px;cursor:pointer}
+.press:focus-visible{outline:3px solid var(--p3);outline-offset:3px}
+.rain{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.rain i{position:absolute;top:-30px;font-style:normal;animation:fall linear forwards}
+.hen{display:inline-block;color:var(--p1);font-weight:800;opacity:0;animation:henshow .9s ease-out 2.3s forwards}
+.rain i.b{animation:burst 1.7s ease-out forwards}
+@keyframes henshow{0%{opacity:0;transform:scale(.6)}40%{opacity:1;transform:scale(1.4)}100%{opacity:1;transform:scale(1)}}
+@keyframes burst{from{transform:translate(0,0) scale(.3);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1) rotate(200deg);opacity:0}}
+.dawn{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,var(--d1),var(--d2));animation:dawn 4.5s ease-in-out .2s forwards}
+.sun{animation:rise 4.5s ease-out .3s both}
+.bf{opacity:0;animation:bfly 6s ease-in-out 3.4s forwards}
+.wing{transform-box:fill-box;transform-origin:center;animation:flap .28s ease-in-out infinite alternate}
+.bf.landed .wing{animation-duration:1.6s}
+.flower{cursor:pointer;outline:none}
+.flower:focus-visible .bloom{filter:drop-shadow(0 0 5px var(--p3))}
+.hint{font-size:.9rem;color:var(--soft);margin:6px 0 0}
+.rain i.w{animation:wishup 1.8s ease-out forwards;font-size:1.3rem;font-weight:800;color:var(--p1);background:var(--card);padding:4px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(120,60,90,.2);white-space:nowrap}
+.bee{opacity:0;animation:beefly 7s ease-in-out 4.2s forwards}
+.bw{transform-box:fill-box;transform-origin:50% 100%;animation:bz .06s linear infinite alternate}
+@keyframes bz{to{transform:scaleY(.4)}}
+@keyframes beefly{0%{transform:translate(430px,20px);opacity:0}6%{opacity:1}25%{transform:translate(300px,120px)}45%{transform:translate(200px,30px)}65%{transform:translate(60px,100px)}85%{transform:translate(150px,175px)}100%{transform:translate(134px,130px);opacity:1}}
+@keyframes rise{from{transform:translateY(280px)}}
+@keyframes dawn{to{opacity:0}}
+@keyframes flap{to{transform:scaleX(.25)}}
+@keyframes bfly{0%{transform:translate(-30px,50px);opacity:0}6%{opacity:1}30%{transform:translate(90px,15px)}55%{transform:translate(310px,55px)}80%{transform:translate(110px,120px)}100%{transform:translate(222px,82px);opacity:1}}
+@keyframes wishup{0%{opacity:0;transform:translate(-50%,10px)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-70px)}}
+@keyframes grow{to{stroke-dashoffset:0}}
+@keyframes pop{to{transform:scale(1)}}
+@keyframes fade{to{opacity:1}}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@keyframes twinkle{0%,100%{opacity:0}50%{opacity:1}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){
+  .stem{animation:none;stroke-dashoffset:0}.leaf,.bloom{animation:none;transform:none}
+  .card{animation:none;opacity:1}.hen{animation:none;opacity:1}.sway,.spark{animation:none}.spark{opacity:.8}.sun{animation:none}.dawn{animation:none;opacity:0}.bf{animation:none;opacity:1;transform:translate(222px,82px)}.wing{animation:none}.bee{animation:none;opacity:1;transform:translate(134px,130px)}.bw{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="dawn" aria-hidden="true"></div>
+<svg class="garden" viewBox="0 0 400 330" role="img" aria-label="שלושה פרחים פורחים בגן">
+  <g class="sun"><circle cx="55" cy="62" r="46" fill="var(--core)" opacity=".28"/><circle cx="55" cy="62" r="30" fill="var(--core)"/></g>
+  <g class="spark-layer">
+    <circle class="spark" cx="40" cy="60" r="4"/>
+    <circle class="spark" cx="355" cy="45" r="5" style="animation-delay:1s"/>
+    <circle class="spark" cx="320" cy="150" r="3" style="animation-delay:2s"/>
+    <circle class="spark" cx="70" cy="170" r="3.5" style="animation-delay:.6s"/>
+  </g>
+  <path d="M20 318 Q200 296 380 318" fill="none" stroke="var(--stem)" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+  <g class="sway">
+    <path class="stem" d="M200 318 C200 250 195 190 200 120"/>
+    <path class="stem s2" d="M130 318 C135 260 120 210 112 165"/>
+    <path class="stem s3" d="M270 318 C265 262 282 215 290 170"/>
+    <path class="leaf" style="animation-delay:1s" d="M200 250 q-38 -8 -46 -40 q36 2 46 40z"/>
+    <path class="leaf" style="animation-delay:1.3s" d="M200 215 q38 -8 44 -38 q-34 2 -44 38z"/>
+    <path class="leaf" style="animation-delay:1.6s" d="M132 270 q-30 0 -38 -28 q30 -2 38 28z"/>
+    <path class="leaf" style="animation-delay:1.9s" d="M268 275 q30 0 38 -28 q-30 -2 -38 28z"/>
+
+    <g class="flower" tabindex="0" role="button" aria-label="פרח, לחצי לברכה" transform="translate(200 105)"><g class="bloom b1">
+      <g fill="var(--p1)">
+        <ellipse class="petal" cx="0" cy="-26" rx="13" ry="22"/>
+        <ellipse class="petal" cx="0" cy="-26" rx="13" ry="22" transform="rotate(60)"/>
+        <ellipse class="petal" cx="0" cy="-26" rx="13" ry="22" transform="rotate(120)"/>
+        <ellipse class="petal" cx="0" cy="-26" rx="13" ry="22" transform="rotate(180)"/>
+        <ellipse class="petal" cx="0" cy="-26" rx="13" ry="22" transform="rotate(240)"/>
+        <ellipse class="petal" cx="0" cy="-26" rx="13" ry="22" transform="rotate(300)"/>
+      </g>
+      <circle r="13" fill="var(--core)"/>
+    </g></g>
+    <g class="flower" tabindex="0" role="button" aria-label="פרח, לחצי לברכה" transform="translate(112 150) scale(.8)"><g class="bloom b2">
+      <g fill="var(--p2)">
+        <ellipse cx="0" cy="-26" rx="13" ry="22"/>
+        <ellipse cx="0" cy="-26" rx="13" ry="22" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-26" rx="13" ry="22" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-26" rx="13" ry="22" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-26" rx="13" ry="22" transform="rotate(288)"/>
+      </g>
+      <circle r="12" fill="var(--core)"/>
+    </g></g>
+    <g class="flower" tabindex="0" role="button" aria-label="פרח, לחצי לברכה" transform="translate(290 155) scale(.85)"><g class="bloom b3">
+      <g fill="var(--p3)">
+        <ellipse cx="0" cy="-26" rx="12" ry="22"/>
+        <ellipse cx="0" cy="-26" rx="12" ry="22" transform="rotate(45)"/>
+        <ellipse cx="0" cy="-26" rx="12" ry="22" transform="rotate(90)"/>
+        <ellipse cx="0" cy="-26" rx="12" ry="22" transform="rotate(135)"/>
+        <ellipse cx="0" cy="-26" rx="12" ry="22" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-26" rx="12" ry="22" transform="rotate(225)"/>
+        <ellipse cx="0" cy="-26" rx="12" ry="22" transform="rotate(270)"/>
+        <ellipse cx="0" cy="-26" rx="12" ry="22" transform="rotate(315)"/>
+      </g>
+      <circle r="12" fill="var(--core)"/>
+    </g></g>
+    <g class="bf"><g class="wing"><ellipse cx="-7" cy="-4" rx="7" ry="9" fill="var(--p2)"/><ellipse cx="7" cy="-4" rx="7" ry="9" fill="var(--p2)"/><ellipse cx="-5" cy="6" rx="5" ry="6" fill="var(--p3)"/><ellipse cx="5" cy="6" rx="5" ry="6" fill="var(--p3)"/></g><ellipse rx="1.8" ry="8" fill="var(--ink)"/></g>
+    <g class="bee"><ellipse class="bw" cx="-3" cy="-6" rx="4" ry="6" fill="#fff" opacity=".8"/><ellipse class="bw" cx="4" cy="-6" rx="4" ry="6" fill="#fff" opacity=".8"/><ellipse rx="9" ry="6" fill="#f5b800"/><rect x="-3" y="-5.5" width="2.5" height="11" fill="#3b2f3f"/><rect x="2" y="-5" width="2.5" height="10" fill="#3b2f3f"/><circle cx="-9" cy="0" r="3" fill="#3b2f3f"/></g>
+  </g>
+</svg>
+
+<div class="card">
+  <h1>לבעלת החן,</h1>
+  <p>איחול מבעלת חן מוצא חן בעיני מי שמקבל אותו. אז <span class="hen" id="hen">חן חן</span>!</p>
+  <p class="sign">באהבה, רבקי</p>
+  <p class="hint">אפשר ללחוץ על הפרחים</p>
+  <button class="press" id="go" type="button">עוד פריחה בשבילך</button>
+</div>
+<div class="rain" id="rain" aria-hidden="true"></div>
+<script>
+(function(){
+  var btn=document.getElementById('go'),box=document.getElementById('rain');
+  var icons=['🌸','🌷','🌼','✨','🌺'];
+  btn.addEventListener('click',function(){
+    for(var i=0;i<26;i++){
+      var e=document.createElement('i');
+      e.textContent=icons[i%icons.length];
+      e.style.left=Math.random()*100+'%';
+      e.style.fontSize=(16+Math.random()*18)+'px';
+      e.style.animationDuration=(3+Math.random()*3)+'s';
+      e.style.animationDelay=(Math.random()*1.2)+'s';
+      box.appendChild(e);
+      (function(n){setTimeout(function(){n.remove();},7500);})(e);
+    }
+  });
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    setTimeout(function(){
+      var h=document.getElementById('hen').getBoundingClientRect();
+      var cx=h.left+h.width/2,cy=h.top+h.height/2;
+      for(var i=0;i<16;i++){
+        var f=document.createElement('i');
+        var a=Math.PI*2*i/16,d=60+Math.random()*70;
+        f.className='b';
+        f.textContent=icons[i%icons.length];
+        f.style.left=cx+'px';f.style.top=cy+'px';
+        f.style.fontSize=(14+Math.random()*10)+'px';
+        f.style.setProperty('--dx',Math.cos(a)*d+'px');
+        f.style.setProperty('--dy',Math.sin(a)*d+'px');
+        box.appendChild(f);
+        (function(n){setTimeout(function(){n.remove();},2000);})(f);
+      }
+    },2400);
+  }
+  var bf=document.querySelector('.bf');
+  setTimeout(function(){bf.classList.add('landed');},9400);
+  var wishes=[['בריאות'],['פריחה'],['שמחה']],counts=[0,0,0];
+  var fl=document.querySelectorAll('.flower');
+  function wish(k){
+    var r=fl[k].getBoundingClientRect(),w=document.createElement('i');
+    w.className='w';
+    w.textContent=wishes[k][counts[k]++%wishes[k].length];
+    w.style.left=(r.left+r.width/2)+'px';
+    w.style.top=r.top+'px';
+    box.appendChild(w);
+    setTimeout(function(){w.remove();},2000);
+  }
+  Array.prototype.forEach.call(fl,function(f,k){
+    f.addEventListener('click',function(){wish(k);});
+    f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();wish(k);}});
+  });
+})();
+</script>
+</body>
+</html>
