@@ -77,7 +77,8 @@ body{font-family:'Heebo',sans-serif;color:var(--ink);direction:rtl}
 <script>
 const LOGO="https://raw.githubusercontent.com/yh257366-wq/mineral-gold-jewelry/main/images/logo.png";
 // ===== מבצע חנוכה: true = מבצע פעיל, false = מחירים רגילים =====
-const SALE_ACTIVE = true;
+const SALE_END = new Date('2026-12-13T00:00:00+02:00');  // כמו באתר
+const SALE_ACTIVE = Date.now() < SALE_END.getTime();
 const SALE_PERCENT = 8;
 const SALE_END_TEXT = 'זאת חנוכה 12/12/2026 (כולל)';
 const IMG="https://raw.githubusercontent.com/yh257366-wq/mineral-gold-jewelry/main/images/";
