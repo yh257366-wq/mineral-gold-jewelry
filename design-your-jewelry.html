@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>עצבו תכשיט בעצמכם | תכשיטי מינרל גולד</title>
-<meta name="description" content="בחרו אבנים וקבושונים מהמלאי שלנו, תארו איך לשלב אותם, ונבדוק איך נוכל לעצב עבורכם את תכשיט החלומות.">
+<meta name="description" content="בחרו אבנים, קבושונים וחומרי גלם מהמלאי שלנו, תארו איך לשלב אותם, ונבדוק איך נוכל לעצב עבורכם את תכשיט החלומות.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@300;400;500;700&family=Suez+One&display=swap" rel="stylesheet">
@@ -12,37 +12,54 @@
 <style>
 :root{--ink:#1c1917;--cream:#fcfbfa;--gold:#b8935a;--gold-light:#e6cfa3;--gold-soft:#f6efdf;--line:#e7e5e4;--muted:#57534e}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;font-family:'Heebo',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
 .serif{font-family:'Frank Ruhl Libre',serif}
 button{font-family:inherit;cursor:pointer}
 :focus-visible{outline:3px solid rgba(184,147,90,.6);outline-offset:2px}
 
+/* סרגל עליון כמו באתר: לוגו מימין */
 .top{background:#0b0a09;border-bottom:1px solid rgba(184,147,90,.6)}
-.top-in{max-width:1300px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{color:var(--gold-light);font-size:22px;font-weight:700;text-decoration:none}
+.top-in{max-width:1300px;margin:0 auto;padding:0 24px;height:92px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo-link{display:flex;align-items:center;text-decoration:none}
+.logo-link img{height:76px;object-fit:contain}
+.brand-fallback{font-family:'Frank Ruhl Libre',serif;color:var(--gold-light);font-size:24px;font-weight:700}
 .back{color:#e7e0d4;font-size:14px;text-decoration:none}
 .back:hover{color:var(--gold)}
 
-/* כותרת מקושטת */
-.hero{background:radial-gradient(circle at 25% 20%,#2a2118 0%,#0b0a09 72%);text-align:center;padding:40px 20px 34px;position:relative}
-.hero::after{content:"";position:absolute;bottom:0;left:0;right:0;height:5px;background:linear-gradient(to left,#b8935a,#e6cfa3,#d9dce1,#f3c9d5)}
-.orn{color:var(--gold-light);letter-spacing:.6em;font-size:16px}
-.hero h1{font-family:'Suez One','Frank Ruhl Libre',serif;font-weight:400;color:var(--gold-light);font-size:clamp(2.1rem,6vw,3.6rem);margin:8px 0;line-height:1.15}
-.rule{width:90px;height:1px;margin:12px auto;background:linear-gradient(to left,transparent,#b8935a,transparent)}
-.lead{color:#e7e0d4;max-width:640px;margin:0 auto;font-size:clamp(.95rem,2.4vw,1.1rem)}
+/* כותרת: רקע זהב ואותיות כהות */
+.hero{background:linear-gradient(135deg,#8a6414 0%,#d4a62a 30%,#f6dc7a 52%,#d4a62a 72%,#9a7418 100%);text-align:center;padding:38px 20px 34px;position:relative;border-bottom:4px solid #14171c}
+.orn{color:#2b1d03;letter-spacing:.6em;font-size:16px}
+.hero h1{font-family:'Suez One','Frank Ruhl Libre',serif;font-weight:400;color:#1c1408;font-size:clamp(2.1rem,6vw,3.6rem);margin:8px 0;line-height:1.15}
+.rule{width:90px;height:2px;margin:12px auto;background:linear-gradient(to left,transparent,#2b1d03,transparent)}
+.lead{color:#2b1d03;max-width:640px;margin:0 auto;font-size:clamp(.98rem,2.4vw,1.12rem);font-weight:500}
 
 main{max-width:1300px;margin:0 auto;padding:22px 18px 120px}
-.search{position:sticky;top:0;z-index:20;background:var(--cream);padding:10px 0;margin-bottom:10px}
+.search{position:sticky;top:0;z-index:20;background:var(--cream);padding:10px 0 8px}
 .search input{width:100%;border:1px solid #d6d3d1;border-radius:999px;padding:12px 22px;font-size:15px;font-family:inherit;background:#fff}
 .search input:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(184,147,90,.25)}
-.count{font-size:13px;color:var(--muted);margin:0 4px 10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid #d6d3d1;background:#fff;color:#44403c;border-radius:999px;padding:5px 16px;font-size:13px}
+.chip:hover{border-color:var(--gold);color:var(--gold)}
+.count{font-size:13px;color:var(--muted);margin:8px 4px 4px}
 
-/* גריד: 8 בשורה במחשב, 3 בטלפון, הכל בדף אחד */
+/* כותרת קבוצה מעוצבת */
+.grp{margin-top:26px;scroll-margin-top:130px}
+.ghead{display:flex;align-items:center;gap:14px}
+.ghead::before,.ghead::after{content:"";flex:1;height:2px;background:linear-gradient(to left,transparent,var(--gold))}
+.ghead::after{background:linear-gradient(to right,transparent,var(--gold))}
+.gtitle{display:flex;align-items:center;gap:10px;background:#0b0a09;border:1px solid var(--gold);border-radius:999px;padding:6px 26px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.gtitle h2{margin:0;font-family:'Suez One','Frank Ruhl Libre',serif;font-weight:400;font-size:clamp(1.15rem,3.4vw,1.6rem);color:var(--gold-light);line-height:1.3}
+.gtitle .gorn{color:var(--gold);font-size:13px}
+.gtitle .gn{font-size:12px;color:#0b0a09;background:var(--gold-light);border-radius:999px;padding:0 9px;line-height:20px;font-weight:700}
+.gdesc{text-align:center;font-size:13px;color:var(--muted);margin:8px 0 12px}
+
 .grid{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(6,1fr)}}
 @media(max-width:800px){.grid{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:7px}main{padding-inline:10px}}
-.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
 
 .card{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:border-color .15s,box-shadow .15s;user-select:none;min-width:0}
 .card:hover{border-color:#c9b48a}
@@ -57,23 +74,35 @@ main{max-width:1300px;margin:0 auto;padding:22px 18px 120px}
 .zoom{position:absolute;bottom:4px;left:4px;width:26px;height:26px;background:rgba(11,10,9,.82);color:var(--gold-light);border:none;border-radius:50%;font-size:13px;line-height:1;padding:0}
 .zoom:hover{background:#0b0a09}
 .name{font-weight:500;text-align:center;font-size:12px;line-height:1.25;margin:0;min-height:2.5em}
-.size{font-size:10px;color:var(--muted);text-align:center;margin-top:-2px}
-.qty{display:flex;align-items:center;justify-content:center;border:1px solid #d6d3d1;border-radius:8px;overflow:hidden;align-self:center;background:#fff}
+.size{font-size:10px;color:var(--muted);text-align:center;margin-top:-2px;line-height:1.3}
+.qty{display:flex;align-items:center;justify-content:center;border:1px solid #d6d3d1;border-radius:8px;overflow:hidden;align-self:center;background:#fff;margin-top:auto}
 .qty button{width:28px;height:28px;border:none;background:#fff;font-size:17px;padding:0}
 .qty button:hover{background:#f5f5f4}
 .qty span{min-width:26px;text-align:center;font-weight:700;font-size:13px;border-inline:1px solid #d6d3d1;line-height:28px}
 
 /* טופס */
-.formbox{margin:44px auto 0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;max-width:720px}
+.formbox{margin:50px auto 0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;max-width:720px}
 .formbox h2{margin:0 0 6px;font-size:1.5rem}
 .sumlist{background:var(--gold-soft);border:1px solid rgba(184,147,90,.6);border-radius:12px;padding:12px 16px;margin:14px 0;font-size:14px}
-.sumlist ul{margin:6px 0 0;padding-inline-start:18px}
+.sumhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.clear{border:none;background:none;color:#b91c1c;font-size:12px;text-decoration:underline;padding:0}
+.srow{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid rgba(184,147,90,.3)}
+.srow:first-of-type{border-top:none}
+.sthumb{width:44px;height:44px;flex:0 0 44px;border-radius:8px;border:1px solid #e5e7eb;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
+.sthumb img{width:100%;height:100%;object-fit:contain}
+.sinfo{flex:1;min-width:0;line-height:1.35}
+.sinfo b{font-weight:500}
+.sinfo small{display:block;color:var(--muted);font-size:11px}
+.sq{font-weight:700;white-space:nowrap}
+.rm{border:none;background:none;color:#b91c1c;font-size:20px;line-height:1;padding:0 4px}
 label{display:block;font-size:13px;font-weight:700;color:#44403c;margin:16px 0 4px}
 .hint{font-size:12px;font-weight:400;color:var(--muted);margin:0 0 6px}
 input.f,select.f,textarea.f{width:100%;border:1px solid #d6d3d1;border-radius:12px;padding:12px;font-size:14px;font-family:inherit;background:#fff}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:560px){.row{grid-template-columns:1fr}.formbox{padding:20px}}
-.note{font-size:13px;color:#44382f;background:var(--gold-soft);border:1px solid rgba(184,147,90,.6);border-radius:12px;padding:12px 14px;margin-top:18px;line-height:1.7}
+.note{color:#44382f;background:var(--gold-soft);border:1px solid rgba(184,147,90,.6);border-radius:12px;padding:14px 16px;margin-top:18px;line-height:1.7}
+.note .big{display:block;font-family:'Frank Ruhl Libre',serif;font-size:1.3rem;font-weight:700;color:var(--ink);line-height:1.5;margin-bottom:8px}
+.note .small{display:block;font-size:12px}
 .send{width:100%;margin-top:16px;background:var(--ink);color:#fff;border:none;border-radius:12px;padding:15px;font-size:16px;font-weight:500}
 .send:hover{background:#000}
 .send:disabled{opacity:.5}
@@ -98,7 +127,9 @@ input.f,select.f,textarea.f{width:100%;border:1px solid #d6d3d1;border-radius:12
 
 <header class="top">
   <div class="top-in">
-    <a class="brand serif" href="https://mineral-gold.co.il/">מינרל גולד</a>
+    <a class="logo-link" href="https://mineral-gold.co.il/" aria-label="תכשיטי מינרל גולד, חזרה לאתר">
+      <img src="./images/logo.png" alt="תכשיטי מינרל גולד" onerror="this.outerHTML='<span class=\'brand-fallback\'>מינרל גולד</span>'">
+    </a>
     <a class="back" href="https://mineral-gold.co.il/">← חזרה לאתר</a>
   </div>
 </header>
@@ -107,16 +138,17 @@ input.f,select.f,textarea.f{width:100%;border:1px solid #d6d3d1;border-radius:12
   <div class="orn">✦ ✦ ✦</div>
   <h1>עצבו תכשיט בעצמכם</h1>
   <div class="rule"></div>
-  <p class="lead">בדף זה תוכלו לבחור אבנים ופרטי יצירה לפי מה שאתם אוהבים, ולהזמין את התכשיט בדיוק איך שאתם אוהבים!</p>
+  <p class="lead">בחרו אבנים וחומרי גלם לפי טעמכם, תארו איך לשלב ביניהם, והזמינו תכשיט בעיצוב אישי, בדיוק כפי שדמיינתם.</p>
 </section>
 
 <main>
   <div class="search">
-    <input type="search" id="q" placeholder="חיפוש לפי שם, סוג או מק&quot;ט, למשל: אמטיסט או C12" aria-label="חיפוש חומר גלם">
+    <input type="search" id="q" placeholder="חיפוש לפי שם, קטגוריה או מק&quot;ט, למשל: אמטיסט או C12" aria-label="חיפוש רכיב">
+    <nav class="chips" id="chips" aria-label="מעבר לקבוצה"></nav>
   </div>
   <p class="count" id="count"></p>
 
-  <div class="grid" id="grid"></div>
+  <div id="groups"></div>
 
   <section class="formbox" id="form-section">
     <h2 class="serif">שליחת הבקשה</h2>
@@ -128,13 +160,13 @@ input.f,select.f,textarea.f{width:100%;border:1px solid #d6d3d1;border-radius:12
       <label for="ptype">סוג התכשיט הרצוי *</label>
       <select class="f" id="ptype" required>
         <option value="" disabled selected>בחרו סוג</option>
-        <option>עגילים</option><option>תליון</option><option>צמיד</option>
-        <option>טבעת</option><option>סט (תליון ועגילים)</option><option>אחר</option>
+        <option>עגילים</option><option>תליון</option><option>שרשרת</option><option>צמיד</option>
+        <option>טבעת</option><option>חפתים</option><option>סט (תליון ועגילים)</option><option>אחר</option>
       </select>
 
-      <label for="expl">איך לשלב את החומרים? *</label>
-      <p class="hint">פרטו ככל האפשר איך החומרים שבחרתם אמורים להרכיב את התכשיט הנחשק.</p>
-      <textarea class="f" id="expl" rows="6" required minlength="15" maxlength="1500" placeholder="למשל: תליון עם האמטיסט במרכז, ומסביבו שני קבושוני פרחים קטנים. חוט כסוף, אורך שרשרת 45 ס&quot;מ..."></textarea>
+      <label for="expl">איך לשלב את הרכיבים? *</label>
+      <p class="hint">פרטו ככל האפשר איך הרכיבים שבחרתם אמורים להרכיב את התכשיט הרצוי.</p>
+      <textarea class="f" id="expl" rows="6" required minlength="15" maxlength="1500" placeholder="למשל: תליון עשוי ממבנה טיפה שלאורכו משולבים חרוזי טורקיז, אמטיסט וסיטרין לפי מתכונת קבועה, בחוט ליפוף זהוב, עם שרשרת באורך 45 ס&quot;מ."></textarea>
 
       <div class="row">
         <div><label for="nm">שם מלא *</label><input class="f" id="nm" required minlength="2" maxlength="40"></div>
@@ -144,8 +176,8 @@ input.f,select.f,textarea.f{width:100%;border:1px solid #d6d3d1;border-radius:12
       <input class="f" id="em" type="email" required>
 
       <div class="note">
-        אנו נבדוק בעיון את הפרטים שבחרתם יחד עם ההנחיות, ונבדוק איך נוכל לעצב עבורכם את תכשיט החלומות!<br>
-        המחיר ייקבע לאחר בדיקת האפשרות, ושליחת הבקשה אינה מחייבת. האבנים טבעיות, ולכן ייתכנו הבדלים קלים בגוון ובצורה לעומת התמונה.
+        <span class="big">אנו נבדוק בעיון את הפרטים שבחרתם יחד עם ההנחיות, ונבדוק איך נוכל לעצב עבורכם את תכשיט החלומות!</span>
+        <span class="small">המחיר ייקבע לאחר בדיקת האפשרות, ושליחת הבקשה אינה מחייבת. האבנים טבעיות, ולכן ייתכנו הבדלים קלים בגוון ובצורה לעומת התמונה.</span>
       </div>
 
       <button class="send" id="send" type="submit">שליחת בקשה</button>
@@ -155,7 +187,7 @@ input.f,select.f,textarea.f{width:100%;border:1px solid #d6d3d1;border-radius:12
 </main>
 
 <div class="bar">
-  <span id="barcount">לא נבחרו חומרים</span>
+  <span id="barcount">לא נבחרו רכיבים</span>
   <button type="button" id="barbtn" onclick="document.getElementById('form-section').scrollIntoView({behavior:'smooth'})" disabled>לשליחת הבקשה</button>
 </div>
 
@@ -179,19 +211,66 @@ const OWNER_EMAIL = "yh257366@gmail.com";
 // נתיב התמונות: כל קובץ נקרא לפי המק"ט, למשל A1.png
 const IMG_BASE = "https://raw.githubusercontent.com/yh257366-wq/mineral-gold-jewelry/main/images/materials/";
 
-const materials = [];
-const add = (sku, name, cat, size) => materials.push({ sku, name, cat, size: size || "" });
-[["A1","אמטיסט"],["A2","קוורץ ורוד"],["A3","סודלייט כחול-לבן"],["A4","סיטרין"],["A5","אפטיט כחול"],["A6","רובי בזואיזיט"]]
-  .forEach(([s,n]) => add(s, n, "אבן גולמית"));
-[["B1","אמטיסט חלק"],["B2","ג'ספר אדום חלק"],["B3","אוונטורין חלק"],["B4","עין הנמר חלק"]]
-  .forEach(([s,n]) => add(s, n, "אבן חלקה"));
-add("C1","קבושון רובי בזואיזיט","קבושון","12 מ\"מ");
-add("C2","קבושון תכלת","קבושון","10 מ\"מ");
-add("C3","קבושון חום מדברי","קבושון","12 מ\"מ");
-for (let i = 4; i <= 14; i++)  add("C"+i, "קבושון פרחים " + (i-3),  "קבושון", "10 מ\"מ");
-for (let i = 15; i <= 24; i++) add("C"+i, "קבושון פרחים " + (i-14), "קבושון", "12 מ\"מ");
-for (let i = 25; i <= 27; i++) add("C"+i, "קבושון פרחים אליפסי " + (i-24), "קבושון", "13 על 18 מ\"מ");
-add("C28","קבושון רובי בזואיזיט","קבושון","10 על 13 מ\"מ");
+// ===== הרשימה, מחולקת לקבוצות =====
+const groups = [];
+const G = (id, title, icon, desc) => { const g = { id, title, icon, desc, items: [] }; groups.push(g); return g; };
+const I = (g, sku, name, size) => g.items.push({ sku, name, size: size || "", cat: g.title, gid: g.id, icon: g.icon });
+
+const gA = G("A", "אבנים גולמיות", "💎", "אבנים בצורתן הטבעית");
+[["A1","אמטיסט"],["A2","קוורץ ורוד"],["A3","סודליט כחול-לבן"],["A4","סיטרין"],["A5","אפטיט כחול"],["A6","רובי בזואיזיט"]]
+  .forEach(([s,n]) => I(gA, s, n));
+
+const gB = G("B", "אבנים חלקות", "💎", "אבנים מלוטשות בצורה חלקה");
+[["B1","אמטיסט מלוטש"],["B2","ג'ספר אדום מלוטש"],["B3","אוונטורין מלוטש"],["B4","עין הנמר מלוטש"]]
+  .forEach(([s,n]) => I(gB, s, n));
+
+const gC = G("C", "קבושונים", "🌸", "קבושונים בדוגמאות ובגדלים שונים");
+I(gC,"C1","קבושון רובי בזואיזיט","12 מ\"מ");
+I(gC,"C2","קבושון תכלת","10 מ\"מ");
+I(gC,"C3","קבושון חום מדברי","12 מ\"מ");
+for (let i = 4; i <= 14; i++)  I(gC, "C"+i, "קבושון פרחים " + (i-3),  "10 מ\"מ");
+for (let i = 15; i <= 24; i++) I(gC, "C"+i, "קבושון פרחים " + (i-14), "12 מ\"מ");
+for (let i = 25; i <= 27; i++) I(gC, "C"+i, "קבושון פרחים אליפסי " + (i-24), "13 על 18 מ\"מ");
+I(gC,"C28","קבושון רובי בזואיזיט","10 על 13 מ\"מ");
+
+const gD = G("D", "סוגי עיטוף", "🧶", "אופן עיטוף האבן בחוט");
+I(gD,"D1","עיטוף רגיל");
+I(gD,"D2","עיטוף מורכב א");
+I(gD,"D3","עיטוף מורכב ב","מתאים רק לקבושונים");
+
+const gE = G("E", "אביזרים", "🔗", "מתלים, חוטים, חוליות, טבעות ושרשראות");
+I(gE,"E1","מתלה עגיל רגיל","זהוב");
+I(gE,"E2","מתלה עגיל קליפס","זהוב");
+I(gE,"E3","מתלה עגיל","כסוף");
+I(gE,"E4","חוט ליפוף","זהוב");
+I(gE,"E5","חוט ליפוף","כסוף");
+I(gE,"E6","חוליה מקשרת עגולה זהובה","6 מ\"מ");
+I(gE,"E7","חוליה מקשרת עגולה כסופה","6 מ\"מ");
+I(gE,"E8","חוליה מקשרת אליפסה");
+I(gE,"E9","חוליה מגש ריק לשיבוץ קבושון אליפסי","18 על 13 מ\"מ");
+I(gE,"E10","טבעת זהובה ריקה עם מגש שטוח לשיבוץ קבושון");
+I(gE,"E11","טבעת זהובה ריקה לשיבוץ קבושון","קבושון 10 מ\"מ");
+I(gE,"E12","חפת כסוף ריק לשיבוץ קבושון","קבושון 12 מ\"מ");
+I(gE,"E13","שרשרת","במגוון אורכים");
+
+const gF = G("F", "מבנה בסיס לחרוזים", "⭕", "המבנה שעליו משולבים החרוזים");
+I(gF,"F1","מבנה טיפה","זהוב");
+I(gF,"F2","חישוק זהוב קטן","18 מ\"מ");
+I(gF,"F3","חישוק זהוב בינוני","25 מ\"מ");
+I(gF,"F4","חישוק זהוב גדול","30 מ\"מ");
+I(gF,"F5","חישוק זהוב מפוספס","18 מ\"מ");
+I(gF,"F6","מבנה בצורה לא סדירה","38 מ\"מ");
+
+const gG = G("G", "חרוזים", "📿", "חרוזי אבן וצ'יפס בגוונים שונים");
+I(gG,"G1","חרוזי רובי בזואיזיט","12 מ\"מ");
+I(gG,"G2","חרוזי צ'יפס סודליט כחול");
+I(gG,"G3","חרוזי צ'יפס אמטיסט");
+I(gG,"G4","חרוזי צ'יפס סיטרין");
+I(gG,"G5","חרוזי צ'יפס טורמלין בגוונים כהים");
+I(gG,"G6","חרוזי צ'יפס צבעוניים");
+I(gG,"G7","חרוזי טורקיז");
+
+const materials = groups.flatMap(g => g.items);
 
 const selected = new Map();
 let query = "";
@@ -199,53 +278,79 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const byS = s => materials.find(x => x.sku === s);
 
-function filtered() {
-  const q = query.trim().toLowerCase();
-  return q ? materials.filter(m => (m.sku+" "+m.name+" "+m.cat+" "+m.size).toLowerCase().includes(q)) : materials;
+function match(m, q) {
+  return (m.sku+" "+m.name+" "+m.cat+" "+m.size).toLowerCase().includes(q);
 }
 function imgTag(m) {
-  return `<img src="${IMG_BASE}${m.sku}.png" alt="${esc(m.name)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ph',textContent:'💎'}))">`;
+  return `<img src="${IMG_BASE}${m.sku}.png" alt="${esc(m.name)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ph',textContent:'${m.icon}'}))">`;
 }
 
 function render() {
-  const list = filtered();
-  $("count").textContent = query.trim() ? `נמצאו ${list.length} חומרים` : `${materials.length} חומרי גלם. לחצו על חומר כדי לבחור אותו.`;
-  $("grid").innerHTML = list.length ? list.map(m => {
-    const q = selected.get(m.sku) || 0, on = q > 0;
-    return `<div class="card ${on?'sel':''}" data-sku="${m.sku}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${esc(m.name)}">
+  const q = query.trim().toLowerCase();
+  let shown = 0, html = "", chips = "";
+  groups.forEach(g => {
+    const list = q ? g.items.filter(m => match(m, q)) : g.items;
+    if (!list.length) return;
+    shown += list.length;
+    chips += `<button type="button" class="chip" data-go="${g.id}">${esc(g.title)}</button>`;
+    html += `<section class="grp" id="g-${g.id}">
+      <div class="ghead"><div class="gtitle"><span class="gorn">✦</span><h2>${esc(g.title)}</h2><span class="gn">${list.length}</span><span class="gorn">✦</span></div></div>
+      <p class="gdesc">${esc(g.desc)}</p>
+      <div class="grid">${list.map(cardHtml).join("")}</div>
+    </section>`;
+  });
+  $("groups").innerHTML = html || `<div class="empty">לא נמצאו רכיבים שמתאימים לחיפוש.</div>`;
+  $("chips").innerHTML = chips;
+  $("count").textContent = q ? `נמצאו ${shown} רכיבים` : `${materials.length} רכיבים. לחצו על רכיב כדי לבחור אותו.`;
+  renderSummary();
+}
+
+function cardHtml(m) {
+  const q = selected.get(m.sku) || 0, on = q > 0;
+  return `<div class="card ${on?'sel':''}" data-sku="${m.sku}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${esc(m.name)}">
       <div class="meta"><span class="sku">${m.sku}</span><span class="tick">✓</span></div>
       <div class="imgbox">${imgTag(m)}<button class="zoom" type="button" data-zoom="${m.sku}" aria-label="הגדלה">⤢</button></div>
       <p class="name">${esc(m.name)}</p>
-      <div class="size">${esc(m.size || m.cat)}</div>
+      <div class="size">${esc(m.size || "&nbsp;")}</div>
       <div class="qty">
         <button type="button" data-d="-1" aria-label="הפחתת כמות">−</button>
         <span>${q}</span>
         <button type="button" data-d="1" aria-label="הוספת כמות">+</button>
       </div>
-    </div>`;
-  }).join("") : `<div class="empty">לא נמצאו חומרים שמתאימים לחיפוש.</div>`;
-  renderSummary();
+    </div>`.replace("&amp;nbsp;", "&nbsp;");
+}
+
+function selectedList() {
+  return materials.filter(m => selected.has(m.sku)).map(m => [m, selected.get(m.sku)]);
 }
 
 function renderSummary() {
-  const items = [...selected.entries()];
+  const items = selectedList();
   const total = items.reduce((s,[,q]) => s+q, 0);
-  $("barcount").textContent = total ? `נבחרו ${items.length} חומרים (${total} יחידות)` : "לא נבחרו חומרים";
+  $("barcount").textContent = total ? `נבחרו ${items.length} רכיבים (${total} יחידות)` : "לא נבחרו רכיבים";
   $("barbtn").disabled = !total;
   $("sumlist").innerHTML = total
-    ? `<strong>החומרים שבחרתם:</strong><ul>${items.map(([s,q]) => `<li>${esc(byS(s).name)} (${s}) × ${q}</li>`).join("")}</ul>`
-    : `עדיין לא בחרתם חומרים. בחרו מהרשימה למעלה כדי שנדע על מה מדובר.`;
+    ? `<div class="sumhead"><strong>הרכיבים שבחרתם:</strong><button type="button" class="clear" data-clear="1">ניקוי הבחירה</button></div>` +
+      items.map(([m,q]) => `<div class="srow">
+        <div class="sthumb" data-zoom="${m.sku}" title="הגדלה">${imgTag(m)}</div>
+        <div class="sinfo"><b>${esc(m.name)}</b><small>${m.sku} · ${esc(m.size || m.cat)}</small></div>
+        <span class="sq">× ${q}</span>
+        <button type="button" class="rm" data-rm="${m.sku}" aria-label="הסרת ${esc(m.name)}">×</button>
+      </div>`).join("")
+    : `עדיין לא בחרתם רכיבים. בחרו מהרשימה למעלה כדי שנדע על מה מדובר.`;
 }
 
 function setQty(sku, q) {
   q = Math.max(0, Math.min(99, q));
+  const y = window.scrollY;
   if (q === 0) selected.delete(sku); else selected.set(sku, q);
   render();
+  window.scrollTo(0, y);
   if ($("modal").classList.contains("open")) refreshModal();
 }
 const toggle = sku => setQty(sku, selected.has(sku) ? 0 : 1);
 
-$("grid").addEventListener("click", e => {
+$("groups").addEventListener("click", e => {
   const z = e.target.closest("[data-zoom]");
   if (z) { e.stopPropagation(); openZoom(z.dataset.zoom); return; }
   const card = e.target.closest(".card"); if (!card) return;
@@ -254,8 +359,17 @@ $("grid").addEventListener("click", e => {
   if (qb) { setQty(sku, (selected.get(sku)||0) + Number(qb.dataset.d)); return; }
   toggle(sku);
 });
-$("grid").addEventListener("keydown", e => {
+$("groups").addEventListener("keydown", e => {
   if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("card")) { e.preventDefault(); toggle(e.target.dataset.sku); }
+});
+$("sumlist").addEventListener("click", e => {
+  const z = e.target.closest("[data-zoom]"); if (z) { openZoom(z.dataset.zoom); return; }
+  const r = e.target.closest("[data-rm]"); if (r) { setQty(r.dataset.rm, 0); return; }
+  if (e.target.closest("[data-clear]")) { selected.clear(); render(); }
+});
+$("chips").addEventListener("click", e => {
+  const c = e.target.closest("[data-go]"); if (!c) return;
+  const el = $("g-" + c.dataset.go); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 $("q").addEventListener("input", e => { query = e.target.value; render(); });
 
@@ -267,23 +381,22 @@ function refreshModal() {
   $("mimg").alt = m.name;
   $("mtitle").textContent = m.name + (m.size ? " · " + m.size : "");
   $("msku").textContent = 'מק"ט: ' + m.sku;
-  $("mbtn").textContent = selected.has(m.sku) ? "הסרת הבחירה" : "בחירת החומר";
+  $("mbtn").textContent = selected.has(m.sku) ? "הסרת הבחירה" : "בחירת הרכיב";
   $("mbtn").onclick = () => toggle(m.sku);
 }
 function closeZoom() { $("modal").classList.remove("open"); }
 $("modal").addEventListener("click", e => { if (e.target.id === "modal") closeZoom(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeZoom(); });
 
-// ===== בניית תוכן המייל: טבלת חומרים עם תמונות + ההנחיות =====
+// ===== בניית תוכן המייל: טבלת רכיבים עם תמונות + ההנחיות =====
 function buildEmailHtml(type, expl) {
   let html = `<table style="width:100%;border-collapse:collapse;text-align:right;direction:rtl;margin-bottom:16px;">`;
-  selected.forEach((q, s) => {
-    const m = byS(s);
+  selectedList().forEach(([m, q]) => {
     html += `<tr style="vertical-align:middle;border-bottom:1px solid #e5e7eb;">
-      <td style="padding:10px 0 10px 14px;width:80px;"><img src="${IMG_BASE}${s}.png" width="70" height="70" alt="${esc(m.name)}" style="height:70px;width:70px;object-fit:contain;border-radius:8px;border:1px solid #e5e7eb;background:#f5f5f4;"></td>
+      <td style="padding:10px 0 10px 14px;width:80px;"><img src="${IMG_BASE}${m.sku}.png" width="70" height="70" alt="${esc(m.name)}" style="height:70px;width:70px;object-fit:contain;border-radius:8px;border:1px solid #e5e7eb;background:#f5f5f4;"></td>
       <td style="padding:10px;line-height:1.5;text-align:right;">
         <div style="font-weight:600;color:#1c1917;font-size:14px;">${esc(m.name)}</div>
-        <div style="font-size:12px;color:#57534e;">מק"ט: ${s}${m.size ? " | " + esc(m.size) : ""}</div>
+        <div style="font-size:12px;color:#57534e;">${esc(m.cat)} | מק"ט: ${m.sku}${m.size ? " | " + esc(m.size) : ""}</div>
       </td>
       <td style="padding:10px 0;white-space:nowrap;text-align:left;font-weight:700;font-size:14px;">כמות: ${q}</td>
     </tr>`;
@@ -291,7 +404,7 @@ function buildEmailHtml(type, expl) {
   html += `</table>
     <div style="direction:rtl;text-align:right;padding:12px 14px;background:#f6efdf;border:1px solid #b8935a;border-radius:8px;font-size:14px;line-height:1.7;color:#1c1917;">
       <strong>סוג התכשיט:</strong> ${esc(type)}<br>
-      <strong>הנחיות הלקוח לשילוב החומרים:</strong><br>${esc(expl).replace(/\n/g, "<br>")}
+      <strong>הנחיות הלקוח לשילוב הרכיבים:</strong><br>${esc(expl).replace(/\n/g, "<br>")}
     </div>`;
   return html;
 }
@@ -300,13 +413,13 @@ async function submitForm(e) {
   e.preventDefault();
   if ($("hp").value) return;
   const msg = $("msg"), btn = $("send");
-  if (!selected.size) { msg.className = "msg err"; msg.textContent = "יש לבחור לפחות חומר אחד לפני השליחה."; return; }
+  if (!selected.size) { msg.className = "msg err"; msg.textContent = "יש לבחור לפחות רכיב אחד לפני השליחה."; return; }
 
   const type = $("ptype").value, expl = $("expl").value.trim();
   const name = $("nm").value.trim(), phone = $("ph").value.trim(), email = $("em").value.trim();
   const orderId = "DJ-" + Date.now().toString().slice(-6);
   const html = buildEmailHtml(type, expl);
-  const plain = [...selected.entries()].map(([s,q]) => `${byS(s).name} (${s}) × ${q}`).join(", ");
+  const plain = selectedList().map(([m,q]) => `${m.name} (${m.sku}) × ${q}`).join(", ");
 
   btn.disabled = true; btn.textContent = "שולח...";
   msg.className = "msg"; msg.textContent = "";
@@ -322,7 +435,7 @@ async function submitForm(e) {
       order_items: html,
       shipping_method: "בקשת עיצוב תכשיט אישי",
       total_price: "ייקבע לאחר בדיקה",
-      customer_notes: `בקשת עיצוב אישי | סוג: ${type} | חומרים: ${plain} | הנחיות: ${expl}`,
+      customer_notes: `בקשת עיצוב אישי | סוג: ${type} | רכיבים: ${plain} | הנחיות: ${expl}`,
       order_id: orderId
     });
     // מייל ללקוח (כשל כאן לא מבטל את הבקשה)
