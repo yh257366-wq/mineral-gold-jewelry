@@ -207,7 +207,8 @@ const EMAIL_SERVICE = "service_5lsrr43";
 const TPL_OWNER = "template_lw08urn";
 const TPL_CUSTOMER = "template_qb0zn3z";
 const OWNER_EMAIL = "yh257366@gmail.com";
-
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbxlEVCMWR0VA0P9L3khC9XNHNcmoaYdQswZKjEOBtVTr9U3xB2QdeWt6lnhcxxZWcPC/exec";
+  
 // נתיב התמונות: כל קובץ נקרא לפי המק"ט, למשל A1.png
 const IMG_BASE = "https://raw.githubusercontent.com/yh257366-wq/mineral-gold-jewelry/main/images/materials/";
 
@@ -438,6 +439,23 @@ async function submitForm(e) {
       customer_notes: `בקשת עיצוב אישי | סוג: ${type} | רכיבים: ${plain} | הנחיות: ${expl}`,
       order_id: orderId
     });
+    // שמירה בגיליון
+    try {
+      const comps = selectedList().map(([m, q]) => ({
+        sku: m.sku, name: m.name, cat: m.cat, size: m.size, qty: q,
+        img: IMG_BASE + m.sku + ".png"
+      }));
+      const body = new URLSearchParams({
+        custom_design: "1",
+        request_id: orderId,
+        name, phone, email,
+        jewelry_type: type,
+        components: plain,
+        components_json: JSON.stringify(comps),
+        instructions: expl
+      });
+      await fetch(SHEET_URL, { method: "POST", mode: "no-cors", body });
+    } catch (err) { console.error("Sheet save failed:", err); }
     // מייל ללקוח (כשל כאן לא מבטל את הבקשה)
     try {
       await emailjs.send(EMAIL_SERVICE, TPL_CUSTOMER, {
