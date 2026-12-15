@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>עצבו תכשיט בעצמכם | תכשיטי מינרל גולד</title>
+<meta name="description" content="בחרו אבנים וקבושונים מהמלאי שלנו, תארו איך לשלב אותם, ונבדוק אם אפשר להכין את התכשיט שדמיינתם.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c1917;--cream:#fcfbfa;--gold:#b8935a;--gold-soft:#f6efdf;--line:#e7e5e4;--muted:#57534e}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Heebo',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+.serif{font-family:'Frank Ruhl Libre',serif}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid rgba(184,147,90,.6);outline-offset:2px}
+
+/* ראש הדף */
+.top{background:#0b0a09;border-bottom:1px solid rgba(184,147,90,.6)}
+.top-in{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{color:#e6cfa3;font-size:22px;font-weight:700;text-decoration:none}
+.back{color:#e7e0d4;font-size:14px;text-decoration:none}
+.back:hover{color:var(--gold)}
+
+main{max-width:1200px;margin:0 auto;padding:32px 24px 120px}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 8px;font-weight:700}
+.lead{color:var(--muted);max-width:640px;margin:0 0 24px}
+
+.search{position:sticky;top:0;z-index:20;background:var(--cream);padding:10px 0;margin-bottom:14px}
+.search input{width:100%;border:1px solid #d6d3d1;border-radius:999px;padding:13px 22px;font-size:15px;font-family:inherit;background:#fff}
+.search input:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(184,147,90,.25)}
+
+/* גריד */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 0}
+
+.card{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;cursor:pointer;position:relative;transition:border-color .15s,box-shadow .15s;user-select:none}
+.card:hover{border-color:#c9b48a}
+.card.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold);background:#fffdf8}
+.meta{display:flex;justify-content:space-between;align-items:center;min-height:26px}
+.sku{font-size:12px;color:#78716c;font-family:ui-monospace,monospace}
+.tick{font-size:12px;font-weight:700;color:#fff;background:var(--gold);border-radius:999px;padding:2px 10px;display:none}
+.card.sel .tick{display:inline-block}
+.imgbox{position:relative;aspect-ratio:1/1;background:#f5f5f4;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.imgbox img{width:100%;height:100%;object-fit:contain}
+.ph{font-size:34px;color:var(--gold)}
+.zoom{position:absolute;bottom:8px;left:8px;background:rgba(11,10,9,.8);color:#e6cfa3;border:none;border-radius:999px;padding:6px 12px;font-size:12px}
+.zoom:hover{background:#0b0a09}
+.name{font-weight:500;text-align:center;font-size:15px;margin:2px 0 0}
+.size{font-size:12px;color:var(--muted);text-align:center;margin-top:-6px}
+.qty{display:flex;align-items:center;justify-content:center;gap:0;border:1px solid #d6d3d1;border-radius:10px;overflow:hidden;align-self:center;background:#fff}
+.qty button{width:40px;height:36px;border:none;background:#fff;font-size:20px}
+.qty button:hover{background:#f5f5f4}
+.qty span{min-width:38px;text-align:center;font-weight:700;border-inline:1px solid #d6d3d1;line-height:36px}
+
+/* עימוד */
+.pager{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:26px;flex-wrap:wrap}
+.pager button{min-width:40px;height:40px;border:1px solid #d6d3d1;background:#fff;border-radius:10px;font-size:14px}
+.pager button.on{background:var(--ink);color:#e6cfa3;border-color:var(--ink)}
+.pager button:disabled{opacity:.4;cursor:default}
+
+/* טופס */
+.formbox{margin-top:48px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;max-width:720px;margin-inline:auto}
+.formbox h2{margin:0 0 6px;font-size:1.5rem}
+.sumlist{background:var(--gold-soft);border:1px solid rgba(184,147,90,.6);border-radius:12px;padding:12px 16px;margin:14px 0;font-size:14px}
+.sumlist ul{margin:6px 0 0;padding-inline-start:18px}
+label{display:block;font-size:12px;font-weight:700;color:#44403c;margin:14px 0 4px}
+input.f,select.f,textarea.f{width:100%;border:1px solid #d6d3d1;border-radius:12px;padding:12px;font-size:14px;font-family:inherit;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.note{font-size:12px;color:var(--muted);background:#fafaf9;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:16px}
+.send{width:100%;margin-top:16px;background:var(--ink);color:#fff;border:none;border-radius:12px;padding:15px;font-size:16px;font-weight:500}
+.send:hover{background:#000}
+.send:disabled{opacity:.5}
+.msg{margin-top:12px;font-size:14px;font-weight:500}
+.msg.ok{color:#166534}.msg.err{color:#b91c1c}
+.hp{display:none!important}
+
+/* סרגל תחתון */
+.bar{position:fixed;bottom:0;left:0;right:0;background:#0b0a09;border-top:1px solid rgba(184,147,90,.6);color:#e6cfa3;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:30;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.bar button{background:var(--gold);color:#0b0a09;border:none;border-radius:999px;padding:10px 22px;font-weight:700}
+.bar button:disabled{opacity:.4}
+
+/* הגדלה */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.mbox{position:relative;background:#fff;border-radius:20px;max-width:680px;width:100%;max-height:94vh;overflow:auto;padding:18px;text-align:center}
+.mbox img{width:100%;max-height:68vh;object-fit:contain;background:#f5f5f4;border-radius:12px}
+.close{position:absolute;top:12px;left:12px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(184,147,90,.7);background:#0b0a09;color:#e6cfa3;font-size:18px;z-index:2}
+.mtitle{font-size:1.2rem;font-weight:700;margin:12px 0 2px}
+.mbtn{margin-top:12px;background:var(--ink);color:#e6cfa3;border:none;border-radius:999px;padding:10px 26px;font-weight:500}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand serif" href="https://mineral-gold.co.il/">מינרל גולד</a>
+    <a class="back" href="https://mineral-gold.co.il/">← חזרה לאתר</a>
+  </div>
+</header>
+
+<main>
+  <h1 class="serif">עצבו תכשיט בעצמכם</h1>
+  <p class="lead">בחרו את האבנים והקבושונים שאהבתם, כתבו איך לדעתכם כדאי לשלב אותם, ונבדוק אם אפשר להכין את התכשיט.</p>
+
+  <div class="search">
+    <input type="search" id="q" placeholder="חיפוש לפי שם, סוג או מק&quot;ט, למשל: אמטיסט או C12" aria-label="חיפוש חומר גלם">
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="pager" id="pager"></div>
+
+  <section class="formbox" id="form-section">
+    <h2 class="serif">שליחת הבקשה</h2>
+    <div class="sumlist" id="sumlist"></div>
+
+    <form id="f" onsubmit="submitForm(event)">
+      <div class="hp"><input type="text" id="hp" tabindex="-1" autocomplete="nope"></div>
+      <input type="hidden" name="access_key" value="86d2a9c9-f465-4356-bc13-f22178090fa6">
+
+      <label for="ptype">סוג התכשיט הרצוי *</label>
+      <select class="f" id="ptype" required>
+        <option value="" disabled selected>בחרו סוג</option>
+        <option>עגילים</option><option>תליון</option><option>צמיד</option>
+        <option>טבעת</option><option>סט (תליון ועגילים)</option><option>אחר</option>
+      </select>
+
+      <label for="expl">איך לשלב את החומרים? *</label>
+      <textarea class="f" id="expl" rows="5" required maxlength="1200" placeholder="למשל: תליון עם האמטיסט במרכז, ומסביבו שני קבושוני פרחים קטנים..."></textarea>
+
+      <div class="row">
+        <div><label for="nm">שם מלא *</label><input class="f" id="nm" required minlength="2" maxlength="40"></div>
+        <div><label for="ph">טלפון *</label><input class="f" id="ph" type="tel" required pattern="05[0-9]{8}" title="מספר נייד בן 10 ספרות המתחיל ב-05" placeholder="0501234567"></div>
+      </div>
+      <label for="em">אימייל *</label>
+      <input class="f" id="em" type="email" required>
+
+      <div class="note">המחיר ייקבע לאחר בדיקת האפשרות להכין את התכשיט. שליחת הבקשה אינה מחייבת. האבנים טבעיות, ולכן ייתכנו הבדלים קלים בגוון ובצורה לעומת התמונה.</div>
+
+      <button class="send" id="send" type="submit">שליחת בקשה</button>
+      <div class="msg" id="msg" aria-live="polite"></div>
+    </form>
+  </section>
+</main>
+
+<div class="bar">
+  <span id="barcount">לא נבחרו חומרים</span>
+  <button type="button" id="barbtn" onclick="document.getElementById('form-section').scrollIntoView({behavior:'smooth'})" disabled>לשליחת הבקשה</button>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <div class="mbox">
+    <button class="close" type="button" onclick="closeZoom()" aria-label="סגירה והקטנה">✕</button>
+    <img id="mimg" alt="">
+    <div class="mtitle" id="mtitle"></div>
+    <div class="sku" id="msku"></div>
+    <button class="mbtn" id="mbtn" type="button"></button>
+  </div>
+</div>
+
+<script>
+// ===== הגדרות =====
+// נתיב התמונות: כל קובץ נקרא לפי המק"ט, למשל A1.png. עדכנו את הנתיב לפי מיקום התיקייה שלכם.
+const IMG_BASE = "https://raw.githubusercontent.com/yh257366-wq/mineral-gold-jewelry/main/images/materials/";
+const PAGE_SIZE = () => window.matchMedia("(max-width:640px)").matches ? 3 : 8;
+
+// ===== חומרי הגלם =====
+const materials = [];
+const add = (sku, name, cat, size) => materials.push({ sku, name, cat, size: size || "" });
+
+[["A1","אמטיסט"],["A2","קוורץ ורוד"],["A3","סודלייט כחול-לבן"],["A4","סיטרין"],["A5","אפטיט כחול"],["A6","רובי בזואיזיט"]]
+  .forEach(([s,n]) => add(s, n, "אבן גולמית"));
+
+[["B1","אמטיסט חלק"],["B2","ג'ספר אדום חלק"],["B3","אוונטורין חלק"],["B4","עין הנמר חלק"]]
+  .forEach(([s,n]) => add(s, n, "אבן חלקה"));
+
+add("C1","קבושון רובי בזואיזיט","קבושון","12 מ\"מ");
+add("C2","קבושון תכלת","קבושון","10 מ\"מ");
+add("C3","קבושון חום מדברי","קבושון","12 מ\"מ");
+for (let i = 4; i <= 14; i++)  add("C"+i, "קבושון פרחים, דוגמה " + (i-3),  "קבושון", "10 מ\"מ");
+for (let i = 15; i <= 24; i++) add("C"+i, "קבושון פרחים, דוגמה " + (i-14), "קבושון", "12 מ\"מ");
+for (let i = 25; i <= 27; i++) add("C"+i, "קבושון פרחים אליפסי, דוגמה " + (i-24), "קבושון", "13 על 18 מ\"מ");
+add("C28","קבושון רובי בזואיזיט","קבושון","10 על 13 מ\"מ");
+
+// ===== מצב =====
+const selected = new Map(); // sku -> כמות
+let query = "", page = 1;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function filtered() {
+  const q = query.trim().toLowerCase();
+  if (!q) return materials;
+  return materials.filter(m => (m.sku + " " + m.name + " " + m.cat + " " + m.size).toLowerCase().includes(q));
+}
+
+function imgTag(m) {
+  return `<img src="${IMG_BASE}${m.sku}.png" alt="${esc(m.name)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ph',textContent:'💎'}))">`;
+}
+
+function render() {
+  const list = filtered(), size = PAGE_SIZE();
+  const pages = Math.max(1, Math.ceil(list.length / size));
+  if (page > pages) page = pages;
+  const slice = list.slice((page-1)*size, page*size);
+
+  $("grid").innerHTML = slice.length ? slice.map(m => {
+    const q = selected.get(m.sku) || 0, on = q > 0;
+    return `<div class="card ${on?'sel':''}" data-sku="${m.sku}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${esc(m.name)}">
+      <div class="meta"><span class="sku">מק"ט: ${m.sku}</span><span class="tick">✓ נבחר</span></div>
+      <div class="imgbox">${imgTag(m)}<button class="zoom" type="button" data-zoom="${m.sku}">הגדלה</button></div>
+      <p class="name">${esc(m.name)}</p>
+      ${m.size ? `<div class="size">${esc(m.size)}</div>` : `<div class="size">${m.cat}</div>`}
+      <div class="qty" data-qty="${m.sku}">
+        <button type="button" data-d="-1" aria-label="הפחתת כמות">−</button>
+        <span>${q}</span>
+        <button type="button" data-d="1" aria-label="הוספת כמות">+</button>
+      </div>
+    </div>`;
+  }).join("") : `<div class="empty">לא נמצאו חומרים שמתאימים לחיפוש.</div>`;
+
+  let p = `<button ${page===1?'disabled':''} data-p="${page-1}" aria-label="הקודם">›</button>`;
+  for (let i = 1; i <= pages; i++) p += `<button class="${i===page?'on':''}" data-p="${i}">${i}</button>`;
+  p += `<button ${page===pages?'disabled':''} data-p="${page+1}" aria-label="הבא">‹</button>`;
+  $("pager").innerHTML = pages > 1 ? p : "";
+  renderSummary();
+}
+
+function renderSummary() {
+  const items = [...selected.entries()];
+  const total = items.reduce((s,[,q]) => s+q, 0);
+  $("barcount").textContent = total ? `נבחרו ${items.length} חומרים (${total} יחידות)` : "לא נבחרו חומרים";
+  $("barbtn").disabled = !total;
+  $("sumlist").innerHTML = total
+    ? `<strong>החומרים שבחרתם:</strong><ul>${items.map(([s,q]) => { const m = materials.find(x=>x.sku===s); return `<li>${esc(m.name)} (${s}) × ${q}</li>`; }).join("")}</ul>`
+    : `עדיין לא בחרתם חומרים. בחרו מהרשימה למעלה כדי שנדע על מה מדובר.`;
+}
+
+function setQty(sku, q) {
+  q = Math.max(0, Math.min(99, q));
+  if (q === 0) selected.delete(sku); else selected.set(sku, q);
+  render();
+  if ($("modal").classList.contains("open")) refreshModal();
+}
+const toggle = sku => setQty(sku, selected.has(sku) ? 0 : 1);
+
+// ===== אירועים =====
+$("grid").addEventListener("click", e => {
+  const z = e.target.closest("[data-zoom]");
+  if (z) { e.stopPropagation(); openZoom(z.dataset.zoom); return; }
+  const card = e.target.closest(".card"); if (!card) return;
+  const sku = card.dataset.sku;
+  const qb = e.target.closest("[data-d]");
+  if (qb) { setQty(sku, (selected.get(sku)||0) + Number(qb.dataset.d)); return; }
+  toggle(sku);
+});
+$("grid").addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("card")) { e.preventDefault(); toggle(e.target.dataset.sku); }
+});
+$("pager").addEventListener("click", e => {
+  const b = e.target.closest("[data-p]"); if (!b || b.disabled) return;
+  page = Number(b.dataset.p); render();
+  $("q").scrollIntoView({behavior:"smooth", block:"start"});
+});
+$("q").addEventListener("input", e => { query = e.target.value; page = 1; render(); });
+let lastSize = PAGE_SIZE();
+window.addEventListener("resize", () => { const s = PAGE_SIZE(); if (s !== lastSize) { lastSize = s; page = 1; render(); } });
+
+// ===== הגדלה =====
+let zoomSku = null;
+function openZoom(sku) { zoomSku = sku; refreshModal(); $("modal").classList.add("open"); }
+function refreshModal() {
+  const m = materials.find(x => x.sku === zoomSku);
+  $("mimg").src = IMG_BASE + m.sku + ".png";
+  $("mimg").alt = m.name;
+  $("mtitle").textContent = m.name + (m.size ? " · " + m.size : "");
+  $("msku").textContent = 'מק"ט: ' + m.sku;
+  $("mbtn").textContent = selected.has(m.sku) ? "הסרת הבחירה" : "בחירת החומר";
+  $("mbtn").onclick = () => toggle(m.sku);
+}
+function closeZoom() { $("modal").classList.remove("open"); }
+$("modal").addEventListener("click", e => { if (e.target.id === "modal") closeZoom(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeZoom(); });
+
+// ===== שליחה דרך Web3Forms =====
+async function submitForm(e) {
+  e.preventDefault();
+  if ($("hp").value) return;
+  const msg = $("msg"), btn = $("send");
+  if (!selected.size) { msg.className = "msg err"; msg.textContent = "יש לבחור לפחות חומר אחד לפני השליחה."; return; }
+
+  const lines = [...selected.entries()].map(([s,q]) => {
+    const m = materials.find(x => x.sku === s);
+    return `${m.name} (${s}) × ${q}${m.size ? " | " + m.size : ""} | ${IMG_BASE}${s}.png`;
+  }).join("\n");
+
+  btn.disabled = true; btn.textContent = "שולח...";
+  msg.className = "msg"; msg.textContent = "";
+  try {
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        access_key: document.querySelector('[name=access_key]').value,
+        subject: "בקשת עיצוב תכשיט אישי מהאתר",
+        from_name: "עצבו תכשיט בעצמכם",
+        name: $("nm").value.trim(),
+        phone: $("ph").value.trim(),
+        email: $("em").value.trim(),
+        jewelry_type: $("ptype").value,
+        materials: lines,
+        explanation: $("expl").value.trim()
+      })
+    });
+    const r = await res.json();
+    if (!r.success) throw new Error(r.message || "send failed");
+    msg.className = "msg ok";
+    msg.textContent = "תודה! הבקשה התקבלה. נבדוק את האפשרות ונחזור אליכם.";
+    $("f").reset(); selected.clear(); render();
+  } catch (err) {
+    console.error(err);
+    msg.className = "msg err";
+    msg.textContent = "השליחה נכשלה. נסו שוב בעוד רגע, או פנו אלינו בטלפון 0583257366.";
+  } finally {
+    btn.disabled = false; btn.textContent = "שליחת בקשה";
+  }
+}
+
+render();
+</script>
+</body>
+</html>
