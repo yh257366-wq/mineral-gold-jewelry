@@ -850,6 +850,16 @@ input[type=number].qty-input { -moz-appearance: textfield; }
         </div>
     </div>
 
+    <div id="order-error-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-[60] hidden no-print" role="alertdialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-md w-full mx-4 p-6 shadow-xl border border-stone-200 text-center">
+        <p id="order-error-text" class="text-sm text-stone-900 font-medium leading-relaxed mb-2"></p>
+        <p class="text-xs text-stone-600 mb-5">אם הבעיה נמשכת, פנו אלינו דרך "צור קשר" או בטלפון 0583257366.</p>
+        <div class="flex gap-3">
+            <button type="button" onclick="closeOrderError(true)" class="flex-1 bg-stone-900 hover:bg-black text-white text-sm font-medium py-3 rounded-xl">צור קשר</button>
+            <button type="button" onclick="closeOrderError(false)" class="bg-stone-100 hover:bg-stone-200 text-stone-800 text-sm font-medium px-5 py-3 rounded-xl border border-stone-200">סגירה</button>
+        </div>
+    </div>
+</div>
     <div id="order-notice-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center z-[60] hidden no-print" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl max-w-md w-full mx-4 p-6 shadow-xl border border-stone-200 max-h-[90vh] overflow-y-auto">
         <div class="text-center text-3xl mb-2 text-[#b8935a]">💎</div>
@@ -2659,7 +2669,15 @@ async function finalizeOrder(order, mode) {
     showView('summary');
 }
 
-// ===== שליחת ההזמנה מהקופה =====
+function showOrderError(message) {
+    document.getElementById('order-error-text').innerText = message;
+    document.getElementById('order-error-modal').classList.remove('hidden');
+}
+function closeOrderError(goToContact) {
+    document.getElementById('order-error-modal').classList.add('hidden');
+    if (goToContact) showView('contact');
+}
+       // ===== שליחת ההזמנה מהקופה =====
 async function handleFormSubmit(e) {
     e.preventDefault();
     if (document.getElementById('order-honey-website').value !== "" || document.getElementById('order-honey-nickname').value !== "") return;
@@ -2703,7 +2721,7 @@ async function handleFormSubmit(e) {
                 return;
             }
             if (data.userError) {
-                alert(data.error);
+                showOrderError(data.error);
                 submitBtn.innerText = "אישור ושליחת הזמנה";
                 submitBtn.disabled = false;
                 return;
@@ -2711,7 +2729,7 @@ async function handleFormSubmit(e) {
             throw new Error(data.error || "start failed");
         } catch (err) {
             console.error("שגיאה בפתיחת דף תשלום:", err);
-            alert("לא הצלחנו לפתוח את דף התשלום. אפשר לנסות שוב, או לבחור 'הזמנה ללא תשלום באשראי' ונחזור אליך.");
+            showOrderError("לא הצלחנו לפתוח את דף התשלום. אפשר לנסות שוב, או לבחור 'הזמנה ללא תשלום באשראי' ונחזור אליך.");
             submitBtn.innerText = "אישור ושליחת הזמנה";
             submitBtn.disabled = false;
             return;
@@ -2725,7 +2743,7 @@ async function handleFormSubmit(e) {
             const res = await fetch(PAYMENT_API_URL, { method: "POST", body: JSON.stringify({ action: "place", order }) });
             const data = await res.json();
             if (!data.ok) {
-                alert(data.userError ? data.error : 'לא הצלחנו לקלוט את ההזמנה. נסו שוב או פנו אלינו.');
+                showOrderError(data.userError ? data.error : 'לא הצלחנו לקלוט את ההזמנה. נסו שוב או פנו אלינו.');
                 submitBtn.innerText = "אישור ושליחת הזמנה";
                 submitBtn.disabled = false;
                 return;
@@ -2733,7 +2751,7 @@ async function handleFormSubmit(e) {
             Object.assign(order, data.order);
         } catch (err) {
             console.error("שגיאה בקליטת הזמנה עם קוד:", err);
-            alert('לא הצלחנו לקלוט את ההזמנה. לפני ניסיון נוסף, פנו אלינו כדי לוודא שהקוד לא נוצל.');
+            showOrderError('לא הצלחנו לקלוט את ההזמנה. לפני ניסיון נוסף, פנו אלינו כדי לוודא שהקוד לא נוצל.');
             submitBtn.innerText = "אישור ושליחת הזמנה";
             submitBtn.disabled = false;
             return;
