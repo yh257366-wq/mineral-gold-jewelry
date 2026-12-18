@@ -47,6 +47,8 @@ body{font-family:'Heebo',sans-serif;color:var(--ink);direction:rtl}
 .item.alt .pic::before{inset:2.5mm 2.5mm -2.5mm -2.5mm}
 .pic img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block;background:#f0eadd}
 .pic img.contain{object-fit:contain}
+.pic.wide{flex:0 0 82mm}
+.pic.wide img{object-fit:contain}
 .info{flex:1;min-width:0}
 .meta{font-size:10px;letter-spacing:.22em;color:var(--gold);font-weight:500;margin-bottom:1.5mm}
 .title{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:21px;line-height:1.2;margin-bottom:2mm}
@@ -181,7 +183,7 @@ function itemHtml(p,i){
   const NO_UPGRADE=["043","044","045","046","047","048","052","053","054"];
   const ups=NO_UPGRADE.includes(p.sku) ? '' : getUpgrades(p).map(u=>'<span class="chip">'+u.t+(u.old?' (<span class="old-label">במקום</span> <s>'+u.old+' ₪</s>)':'')+'</span>').join("");
   return `<div class="item ${i%2?'alt':''}">
-    <div class="pic"><img class="${contain?'contain':''}" src="${p.img}" alt="${p.title}"></div>
+    <div class="pic ${p.type==="צמיד"?'wide':''}"><img class="${contain?'contain':''}" src="${p.img}" alt="${p.title}"></div>
     <div class="info">
       <div class="meta">מק"ט ${p.sku} · ${p.type}</div>
       <div class="title">${p.title}</div>
