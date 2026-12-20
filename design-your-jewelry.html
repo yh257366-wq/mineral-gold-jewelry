@@ -586,7 +586,7 @@ async function submitForm(e) {
       order_items: html,
       shipping_method: "בקשת עיצוב תכשיט אישי",
       total_price: "ייקבע לאחר בדיקה",
-      customer_notes: `בקשת עיצוב אישי | סוג: ${type} | רכיבים: ${plain} | הנחיות: ${expl}`,
+      customer_notes: `בקשת עיצוב אישי | סוג: ${type} | רכיבים: ${plain} | הנחיות: ${expl}` + (simLink ? ` | הדמיה: ${simLink}` : ""),
       order_id: orderId
     });
     // שמירה בגיליון
@@ -604,6 +604,7 @@ async function submitForm(e) {
         components_json: JSON.stringify(comps),
         instructions: expl
       });
+     if (chosen) body.set("sim_id", chosen.simId);
       await fetch(SHEET_URL, { method: "POST", mode: "no-cors", body });
     } catch (err) { console.error("Sheet save failed:", err); }
     // מייל ללקוח (כשל כאן לא מבטל את הבקשה)
@@ -622,6 +623,8 @@ async function submitForm(e) {
     msg.className = "msg ok";
     msg.textContent = `תודה! הבקשה התקבלה (מספר ${orderId}). שלחנו לכם עותק במייל, ונחזור אליכם בהקדם.`;
     $("f").reset(); selected.clear(); render();
+        sims = []; chosenSim = null; renderSims();
+    $("simmsg").textContent = ""; $("simbtn").disabled = false;
   } catch (err) {
     console.error(err);
     msg.className = "msg err";
