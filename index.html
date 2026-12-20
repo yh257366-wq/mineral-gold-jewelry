@@ -1659,7 +1659,7 @@ function renderGallery() {
                 ${cat.desc ? `<p class="cat-desc">${cat.desc}</p>` : ''}
             </div>`;
         }
-        grid.innerHTML += ` `
+        grid.innerHTML += `
             <div onclick="openProductPage(${p.id})" class="product-card bg-white border border-stone-200 rounded-2xl overflow-hidden flex flex-col justify-between" role="button" aria-label="צפייה במוצר ${p.title}">
                 <div class="relative bg-stone-100 h-64">
 <img src="${p.img}" alt="${p.title}" class="w-full h-full ${p.sku === '040' ? 'object-contain' : 'object-cover'}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300/eee/666?text=${encodeURIComponent(p.title)}'">
