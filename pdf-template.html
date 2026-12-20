@@ -187,8 +187,8 @@ function itemHtml(p,i){
   const NO_UPGRADE=["043","044","045","046","047","048","052","053","054","058","059","061"];
   const ups=NO_UPGRADE.includes(p.sku) ? '' : getUpgrades(p).map(u=>'<span class="chip">'+u.t+(u.old?' (<span class="old-label">במקום</span> <s>'+u.old+' ₪</s>)':'')+'</span>').join("");
   return `<div class="item ${i%2?'alt':''}">
-    <div class="pic ${p.type==="צמיד"?'wide':''}"><img class="${contain?'contain':''}" src="${p.img}" alt="${p.title}"></div>
-    <div class="info">
+   <div class="pic ${(p.type==="צמיד"||p.sku==="061")?'wide':''}"><img class="${contain?'contain':''}" src="${p.img}" alt="${p.title}"></div>
+   <div class="info">
       <div class="meta">מק"ט ${p.sku} · ${p.type}</div>
       <div class="title">${p.title}</div>
           <div class="price">${SALE_ACTIVE
