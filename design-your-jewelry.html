@@ -371,7 +371,7 @@ function setQty(sku, q) {
   if (q === 0) selected.delete(sku); else selected.set(sku, q);
   render();
   window.scrollTo(0, y);
-  if ($("modal").classList.contains("open")) refreshModal();
+if ($("modal").classList.contains("open") && zoomSku) refreshModal();
 }
 const toggle = sku => setQty(sku, selected.has(sku) ? 0 : 1);
 
@@ -399,7 +399,7 @@ $("chips").addEventListener("click", e => {
 $("q").addEventListener("input", e => { query = e.target.value; render(); });
 
 let zoomSku = null;
-function openZoom(sku) { zoomSku = sku; refreshModal(); $("modal").classList.add("open"); }
+function openZoom(sku) { zoomSku = sku; $("mbtn").style.display = ""; refreshModal(); $("modal").classList.add("open"); }
 function refreshModal() {
   const m = byS(zoomSku);
   $("mimg").src = IMG_BASE + m.sku + ".png";
@@ -409,12 +409,134 @@ function refreshModal() {
   $("mbtn").textContent = selected.has(m.sku) ? "הסרת הבחירה" : "בחירת הרכיב";
   $("mbtn").onclick = () => toggle(m.sku);
 }
-function closeZoom() { $("modal").classList.remove("open"); }
+function closeZoom() { $("modal").classList.remove("open"); zoomSku = null; }
 $("modal").addEventListener("click", e => { if (e.target.id === "modal") closeZoom(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeZoom(); });
 
-// ===== בניית תוכן המייל: טבלת רכיבים עם תמונות + ההנחיות =====
-function buildEmailHtml(type, expl) {
+// ===== הדמיית תכשיט (מול Apps Script) =====
+const SIM_MAX_COMPS = 8;
+let sims = [];          // [{ simId, fileId, image }]
+let chosenSim = null;   // simId שנבחר לצירוף לבקשה
+let simBusy = false;
+
+const SIM_ERRORS = {
+  bad_contact: "יש להזין טלפון נייד תקין (05XXXXXXXX) ואימייל תקין.",
+  bad_input: "נא לבחור סוג תכשיט, לכתוב הנחיות של 15 תווים לפחות, ולבחור עד " + SIM_MAX_COMPS + " רכיבים שונים.",
+  limit_user: "ניצלתם את מכסת ההדמיות לשבוע הנוכחי (3 הדמיות). אפשר להמשיך ולשלוח את הבקשה כרגיל.",
+  limit_daily: "ההדמיות עמוסות כרגע. נסו שוב מחר, או שלחו את הבקשה בלי הדמיה.",
+  off_topic: "ההדמיה מתאימה רק לתיאור שילוב הרכיבים בתכשיט. נסחו מחדש את ההנחיות בלי נושאים אחרים.",
+  failed: "יצירת ההדמיה נכשלה. נסו שוב בעוד רגע. הניסיון לא נספר במכסה."
+};
+
+function simContact() {
+  return { phone: $("ph").value.trim(), email: $("em").value.trim() };
+}
+function contactOk() {
+  const { phone } = simContact();
+  return /^05\d{8}$/.test(phone) && $("em").checkValidity() && $("em").value.trim() !== "";
+}
+async function simPost(params) {
+  const body = new URLSearchParams({ sim_req: "1", ...params });
+  const res = await fetch(SHEET_URL, { method: "POST", body });
+  return await res.json();
+}
+
+// בדיקת מכסה כשהטלפון והאימייל תקינים
+async function checkQuota() {
+  if (!contactOk() || simBusy) return;
+  const { phone, email } = simContact();
+  try {
+    const r = await simPost({ sim_action: "quota", phone, email });
+    if (r.ok) {
+      const m = $("simmsg");
+      m.className = "msg";
+      m.textContent = r.left > 0 ? `נותרו לכם ${r.left} הדמיות מתוך ${r.limit} לשבוע.` : SIM_ERRORS.limit_user;
+      $("simbtn").disabled = r.left <= 0;
+    }
+  } catch (err) { console.error("Quota check failed:", err); }
+}
+$("ph").addEventListener("change", checkQuota);
+$("em").addEventListener("change", checkQuota);
+
+async function makeSim() {
+  if (simBusy) return;
+  const m = $("simmsg");
+  const fail = t => { m.className = "msg err"; m.textContent = t; };
+
+  if (!selected.size) return fail("בחרו לפחות רכיב אחד מהרשימה לפני יצירת ההדמיה.");
+  if (selected.size > SIM_MAX_COMPS) return fail("אפשר להדמות עד " + SIM_MAX_COMPS + " רכיבים שונים. הסירו רכיבים מהבחירה.");
+  const type = $("ptype").value, expl = $("expl").value.trim();
+  if (!type) return fail("בחרו סוג תכשיט.");
+  if (expl.length < 15) return fail("כתבו הנחיות של 15 תווים לפחות על אופן השילוב.");
+  if (!contactOk()) return fail(SIM_ERRORS.bad_contact);
+
+  const { phone, email } = simContact();
+  const skus = selectedList().map(([x, q]) => x.sku + ":" + Math.min(20, q)).join(",");
+
+  simBusy = true;
+  $("simbtn").disabled = true;
+  $("simwait").classList.add("on");
+  m.className = "msg"; m.textContent = "";
+  try {
+    const r = await simPost({
+      sim_action: "generate",
+      phone, email,
+      jewelry_type: type,
+      instructions: expl,
+      skus
+    });
+    if (!r.ok) {
+      fail(SIM_ERRORS[r.error] || SIM_ERRORS.failed);
+    } else {
+      sims.push({ simId: r.simId, fileId: r.fileId, image: r.image });
+      chosenSim = r.simId;
+      renderSims();
+      m.className = "msg ok";
+      m.textContent = r.left > 0
+        ? `ההדמיה מוכנה ונבחרה לצירוף לבקשה. נותרו לכם ${r.left} הדמיות השבוע.`
+        : "ההדמיה מוכנה ונבחרה לצירוף לבקשה. ניצלתם את כל ההדמיות לשבוע זה.";
+      $("simbtn").disabled = r.left <= 0;
+      simBusy = false;
+      $("simwait").classList.remove("on");
+      return;
+    }
+  } catch (err) {
+    console.error("Simulation failed:", err);
+    fail(SIM_ERRORS.failed);
+  }
+  simBusy = false;
+  $("simbtn").disabled = false;
+  $("simwait").classList.remove("on");
+}
+
+function chooseSim(id) { chosenSim = id; renderSims(); }
+
+function renderSims() {
+  $("simgrid").innerHTML = sims.map((s, i) => `
+    <div class="simcard ${s.simId === chosenSim ? 'sel' : ''}">
+      <img src="${s.image}" alt="הדמיה ${i + 1}" data-simzoom="${i}">
+      <button type="button" data-simpick="${s.simId}">${s.simId === chosenSim ? "נבחרה ✓" : "בחירה לבקשה"}</button>
+    </div>`).join("");
+  $("simnone").style.display = sims.length ? "" : "none";
+}
+$("simgrid").addEventListener("click", e => {
+  const z = e.target.closest("[data-simzoom]");
+  if (z) { openSimZoom(Number(z.dataset.simzoom)); return; }
+  const p = e.target.closest("[data-simpick]");
+  if (p) chooseSim(p.dataset.simpick);
+});
+function openSimZoom(i) {
+  const s = sims[i]; if (!s) return;
+  zoomSku = null;
+  $("mimg").src = s.image;
+  $("mimg").alt = "הדמיה " + (i + 1);
+  $("mtitle").textContent = "הדמיה " + (i + 1);
+  $("msku").textContent = "הדמיה להמחשה בלבד";
+  $("mbtn").style.display = "none";
+  $("modal").classList.add("open");
+}
+  // ===== בניית תוכן המייל: טבלת רכיבים עם תמונות + ההנחיות =====
+function buildEmailHtml(type, expl, simLink) {
   let html = `<table style="width:100%;border-collapse:collapse;text-align:right;direction:rtl;margin-bottom:16px;">`;
   selectedList().forEach(([m, q]) => {
     html += `<tr style="vertical-align:middle;border-bottom:1px solid #e5e7eb;">
@@ -430,6 +552,7 @@ function buildEmailHtml(type, expl) {
     <div style="direction:rtl;text-align:right;padding:12px 14px;background:#f6efdf;border:1px solid #b8935a;border-radius:8px;font-size:14px;line-height:1.7;color:#1c1917;">
       <strong>סוג התכשיט:</strong> ${esc(type)}<br>
       <strong>הנחיות הלקוח לשילוב הרכיבים:</strong><br>${esc(expl).replace(/\n/g, "<br>")}
+      ${simLink ? `<br><strong>הדמיית AI שנבחרה:</strong> <a href="${simLink}">פתיחת ההדמיה</a>` : ""}
     </div>`;
   return html;
 }
@@ -439,11 +562,14 @@ async function submitForm(e) {
   if ($("hp").value) return;
   const msg = $("msg"), btn = $("send");
   if (!selected.size) { msg.className = "msg err"; msg.textContent = "יש לבחור לפחות רכיב אחד לפני השליחה."; return; }
-
+  if (simBusy) { msg.className = "msg err"; msg.textContent = "ההדמיה עדיין נוצרת. המתינו לסיומה ואז שלחו."; return; }
+  
   const type = $("ptype").value, expl = $("expl").value.trim();
   const name = $("nm").value.trim(), phone = $("ph").value.trim(), email = $("em").value.trim();
   const orderId = "DJ-" + Date.now().toString().slice(-6);
-  const html = buildEmailHtml(type, expl);
+    const chosen = sims.find(s => s.simId === chosenSim) || null;
+  const simLink = chosen ? "https://drive.google.com/file/d/" + chosen.fileId + "/view" : "";
+  const html = buildEmailHtml(type, expl, simLink);
   const plain = selectedList().map(([m,q]) => `${m.name} (${m.sku}) × ${q}`).join(", ");
 
   btn.disabled = true; btn.textContent = "שולח...";
