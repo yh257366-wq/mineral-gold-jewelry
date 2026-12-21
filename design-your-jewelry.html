@@ -488,7 +488,7 @@ async function makeSim() {
     if (!r.ok) {
       fail(SIM_ERRORS[r.error] || SIM_ERRORS.failed);
     } else {
-      sims.push({ simId: r.simId, fileId: r.fileId, image: r.image });
+      sims.push({ simId: r.simId, fileId: r.fileId, url: r.url, image: r.image });
       chosenSim = r.simId;
       renderSims();
       m.className = "msg ok";
@@ -568,7 +568,7 @@ async function submitForm(e) {
   const name = $("nm").value.trim(), phone = $("ph").value.trim(), email = $("em").value.trim();
   const orderId = "DJ-" + Date.now().toString().slice(-6);
     const chosen = sims.find(s => s.simId === chosenSim) || null;
-  const simLink = chosen ? "https://drive.google.com/file/d/" + chosen.fileId + "/view" : "";
+  const simLink = chosen ? chosen.url : "";
   const html = buildEmailHtml(type, expl, simLink);
   const plain = selectedList().map(([m,q]) => `${m.name} (${m.sku}) × ${q}`).join(", ");
 
