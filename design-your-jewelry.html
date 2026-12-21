@@ -514,7 +514,7 @@ function chooseSim(id) { chosenSim = id; renderSims(); }
 function renderSims() {
   $("simgrid").innerHTML = sims.map((s, i) => `
     <div class="simcard ${s.simId === chosenSim ? 'sel' : ''}">
-      <img src="${s.image}" alt="הדמיה ${i + 1}" data-simzoom="${i}">
+      <img src="${s.url}" alt="הדמיה ${i + 1}" data-simzoom="${i}">
       <button type="button" data-simpick="${s.simId}">${s.simId === chosenSim ? "נבחרה ✓" : "בחירה לבקשה"}</button>
     </div>`).join("");
   $("simnone").style.display = sims.length ? "" : "none";
@@ -528,7 +528,7 @@ $("simgrid").addEventListener("click", e => {
 function openSimZoom(i) {
   const s = sims[i]; if (!s) return;
   zoomSku = null;
-  $("mimg").src = s.image;
+  $("mimg").src = s.url;
   $("mimg").alt = "הדמיה " + (i + 1);
   $("mtitle").textContent = "הדמיה " + (i + 1);
   $("msku").textContent = "הדמיה להמחשה בלבד";
