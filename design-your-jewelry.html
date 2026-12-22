@@ -234,6 +234,26 @@ main{padding-top:6px}
   body.print-img .mbox{max-height:none;overflow:visible}
   body:not(.print-img) .modal{display:none!important}
 }
+/* ===== פינוי מקום: החיפוש נגלל, וסרגלים נמוכים ===== */
+.search{position:static}
+.grp{scroll-margin-top:calc(var(--stick) + 10px)}
+.steps{padding:5px 6px}
+.stab{flex-direction:row;justify-content:center;gap:7px}
+.stab b{width:26px;height:26px;font-size:13px;flex:0 0 26px}
+.bar{padding:6px 14px calc(6px + env(safe-area-inset-bottom,0px))}
+.bar button,.bar button.ghost{padding:6px 18px}
+@media (max-height:800px) and (min-width:701px){
+  :root{--head:60px}
+  .top-in{height:59px}
+  .logo-link img{height:52px}
+}
+@media (max-width:700px){
+  :root{--head:84px}
+  .top-in{height:83px;row-gap:0}
+  .logo-link img{height:48px}
+  .stab{flex:0 0 auto;padding:2px 6px}
+  .stab:not(.on){font-size:0;gap:0}
+}
 </style>
 </head>
 <body>
