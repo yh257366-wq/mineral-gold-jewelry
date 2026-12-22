@@ -819,34 +819,130 @@ $("simbtn").after(simtip);
 /* ילד קוסם מצייר, בזמן ההמתנה */
 $("simwait").innerHTML = `
 <div class="waitframe">✨ יוצרים את ההדמיה, זה לוקח כחצי דקה ✨<br><small>נא לא לסגור ולא לרענן את הדף</small></div>
-<svg class="painter" viewBox="0 0 300 220" aria-hidden="true">
-  <path d="M40 210 L75 40 M125 210 L90 40" stroke="#8a6414" stroke-width="6" stroke-linecap="round"/>
-  <rect x="22" y="45" width="122" height="112" rx="6" fill="#fffdf8" stroke="#8a6414" stroke-width="5"/>
-  <path class="draw" pathLength="100" d="M58 58 Q83 100 108 58 M83 82 L83 94 M83 94 C55 112 60 144 83 144 C106 144 111 112 83 94" fill="none" stroke="#b8935a" stroke-width="3" stroke-linecap="round"/>
-  <path class="gem" d="M83 106 L95 119 L83 136 L71 119 Z" fill="#8b5cf6"/>
-  <path d="M195 122 Q215 112 235 122 L252 205 L178 205 Z" fill="#3b2f7a"/>
-  <path d="M215 120 L215 205" stroke="#e6cfa3" stroke-width="3"/>
-  <ellipse cx="200" cy="209" rx="15" ry="7" fill="#1c1917"/><ellipse cx="231" cy="209" rx="15" ry="7" fill="#1c1917"/>
-  <circle cx="215" cy="92" r="27" fill="#f6d2ae"/>
-  <path d="M192 90 q-9 8 0 14 q-9 6 0 13 M238 90 q9 8 0 14 q9 6 0 13" fill="none" stroke="#6b4423" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="204" cy="93" r="3" fill="#1c1917"/><circle cx="222" cy="93" r="3" fill="#1c1917"/>
-  <path d="M204 105 Q213 112 222 105" fill="none" stroke="#1c1917" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M181 74 Q215 62 249 74 L224 10 Q219 2 214 12 Z" fill="#3b2f7a"/>
-  <path d="M180 75 Q215 63 250 75" fill="none" stroke="#e6cfa3" stroke-width="7" stroke-linecap="round"/>
-  <path d="M217 32 l3 7 7 1 -5 5 1 7 -6 -4 -6 4 1 -7 -5 -5 7 -1z" fill="#f6dc7a"/>
-  <g class="arm">
-    <path d="M196 132 Q180 150 154 130" fill="none" stroke="#54459e" stroke-width="15" stroke-linecap="round"/>
-    <circle cx="152" cy="128" r="8" fill="#f6d2ae"/>
-    <path d="M160 135 L118 103" stroke="#8a6414" stroke-width="5" stroke-linecap="round"/>
-    <path d="M119 104 Q103 100 101 87 Q116 87 123 100 Z" fill="#8b5cf6"/>
+<svg class="painter" viewBox="0 0 360 330" aria-hidden="true">
+<defs>
+  <radialGradient id="pgSkin" cx="45%" cy="40%" r="65%"><stop stop-color="#f7d4b5"/><stop offset=".75" stop-color="#e4ae8a"/><stop offset="1" stop-color="#bd8263"/></radialGradient>
+  <linearGradient id="pgSuit" x1="0" x2="1"><stop stop-color="#151524"/><stop offset=".45" stop-color="#363657"/><stop offset="1" stop-color="#151524"/></linearGradient>
+  <clipPath id="pgGem"><path d="M125 123L141 150L125 171L109 150Z"/></clipPath>
+</defs>
+<ellipse cx="180" cy="322" rx="160" ry="7" fill="#000" opacity=".15"/>
+<path d="M80 188L52 320M170 188L198 320M125 188V300" stroke="#8a6414" stroke-width="7" stroke-linecap="round"/>
+<rect x="55" y="43" width="140" height="150" rx="6" fill="#fffdf8" stroke="#8a6414" stroke-width="6"/>
+<rect x="48" y="190" width="154" height="9" rx="3" fill="#6b4a0f"/>
+<g id="pgArt" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M92 72Q125 128 158 72" stroke="#c99a3d" stroke-width="3.5"/>
+  <path d="M125 100a7 7 0 1 0 .1 0" stroke="#c99a3d" stroke-width="3"/>
+  <path d="M125 114C98 140 98 179 125 179C152 179 152 140 125 114" stroke="#c99a3d" stroke-width="4.5"/>
+  <g clip-path="url(#pgGem)"><path d="M112 130L138 135L110 144L141 150L111 158L139 163L118 172" stroke="#8b5cf6" stroke-width="13"/></g>
+  <path d="M118 148L124 134" stroke="#e9ddff" stroke-width="3.5"/>
+</g>
+
+<g transform="translate(270 172) scale(.8)">
+  <path d="M-36 75L-33 178H-6L0 100L6 178H33L36 75Z" fill="url(#pgSuit)"/>
+  <path d="M-36 175H-5V187H-44Q-45 177-36 175ZM36 175H5V187H44Q45 177 36 175Z" fill="#050507"/>
+  <path d="M-17-50Q-55-42-60-20L-72 140Q-35 130-20 95L0-35L20 95Q35 130 72 140L60-20Q55-42 17-50Z" fill="#6d1424"/>
+  <path d="M-18-48Q-46-42-50-25L-40 90H40L50-25Q46-42 18-48Z" fill="url(#pgSuit)"/>
+  <path d="M-18-48L0 30L18-48Z" fill="#f1eee6"/>
+  <path d="M-19-48L-30-20L-4 32ZM19-48L30-20L4 32Z" fill="#08080e"/>
+  <path d="M0-37L-15-45V-30ZM0-37L15-45V-30Z" fill="#b32a3c"/><circle cy="-37" r="4" fill="#d4495b"/>
+  <circle cy="45" r="3" fill="#c9a45a"/><circle cy="65" r="3" fill="#c9a45a"/>
+  <g id="pgHead">
+    <rect x="-13" y="-68" width="26" height="22" fill="#d59d7b"/>
+    <ellipse cx="-38" cy="-102" rx="7" ry="11" fill="#d99f7d"/><ellipse cx="38" cy="-102" rx="7" ry="11" fill="#d99f7d"/>
+    <path d="M-37-118C-39-160 39-160 37-118C38-85 20-57 0-57S-38-85-37-118Z" fill="url(#pgSkin)"/>
+    <path d="M-38-105C-45-150-18-160 8-156C35-156 43-135 38-106L33-130Q10-126-8-138Q-20-128-33-128Z" fill="#3b2316"/>
+    <path d="M-26-113Q-16-119-7-114M7-114Q16-119 26-113" stroke="#3b2316" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M-25-102Q-16-110-8-102Q-16-96-25-102ZM8-102Q16-110 25-102Q16-96 8-102Z" fill="#fbf7f2"/>
+    <g id="pgEyes"><circle cx="-16" cy="-102" r="4.3" fill="#4a3020"/><circle cx="16" cy="-102" r="4.3" fill="#4a3020"/><circle cx="-14.5" cy="-103.5" r="1.3" fill="#fff"/><circle cx="17.5" cy="-103.5" r="1.3" fill="#fff"/></g>
+    <path d="M-2-101Q-3-91-6-85Q0-80 6-85" stroke="#b57a5c" stroke-width="1.8" fill="none"/>
+    <path d="M-13-76Q0-68 13-76" stroke="#a85a55" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="-23" cy="-86" r="6" fill="#e58b7b" opacity=".35"/><circle cx="23" cy="-86" r="6" fill="#e58b7b" opacity=".35"/>
+    <path d="M-30-140L-33-200Q0-209 33-200L30-140Q0-148-30-140Z" fill="url(#pgSuit)"/>
+    <path d="M-31-156Q0-164 31-156L30-143Q0-151-30-143Z" fill="#8e1b2b"/>
+    <ellipse cy="-141" rx="51" ry="7" fill="#101019"/>
+    <path d="M0-190l4 9 10 1-8 7 3 10-9-5-9 5 3-10-8-7 10-1z" fill="#f6dc7a"/>
   </g>
-  <g fill="#f6c945">
-    <path class="spark" d="M160 40 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/>
-    <path class="spark" style="animation-delay:.5s" d="M272 100 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
-    <path class="spark" style="animation-delay:.9s" d="M16 22 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
-  </g>
+</g>
+
+<path d="M304 142Q322 188 281 205" fill="none" stroke="#2b2b46" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="240" cy="197" rx="42" ry="14" fill="#c08a4e" stroke="#7a4f22" stroke-width="2"/>
+<circle cx="220" cy="196" r="6" fill="#c99a3d"/><circle cx="240" cy="192" r="6" fill="#8b5cf6"/><circle cx="259" cy="195" r="6" fill="#e9ddff"/>
+<circle cx="279" cy="204" r="8" fill="url(#pgSkin)"/>
+
+<path id="pgArm1" fill="none" stroke="#2f2f4d" stroke-width="18" stroke-linecap="round"/>
+<path id="pgArm2" fill="none" stroke="#3b3b60" stroke-width="14" stroke-linecap="round"/>
+<path id="pgBrush" fill="none" stroke="#8a5a24" stroke-width="4.5" stroke-linecap="round"/>
+<path id="pgHair" fill="none" stroke-width="7" stroke-linecap="round"/>
+<circle id="pgHand" r="8.5" fill="url(#pgSkin)"/>
+<path id="pgSpark" d="M0-10L3-3L10 0L3 3L0 10L-3 3L-10 0L-3-3Z" fill="#f6c945"/>
 </svg>`;
-q(".painter .arm").style.transformOrigin = "196px 132px";
+
+/* ציור אמיתי: המכחול עוקב אחרי הקו שנוצר, והזרוע עוקבת אחרי המכחול */
+(() => {
+  const strokes = [...document.querySelectorAll("#pgArt path")];
+  const paint = { x: [220, 196], y: [240, 192], w: [259, 195] };
+  const dips = ["x", "x", "x", "y", "w"];          // איזה צבע לכל קו
+  const times = [1900, 1100, 2400, 2600, 700];     // משך כל קו
+  const SH = [241, 143], L1 = 58, L2 = 56;         // כתף ואורכי הזרוע
+  let steps, total, start = null, color = "#c99a3d";
+  const mix = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+  const ease = u => u * u * (3 - 2 * u);
+  const at = (path, u) => { const p = path.getPointAtLength(path.getTotalLength() * u); return [p.x, p.y]; };
+
+  function build() {
+    steps = []; total = 0;
+    let last = [180, 170];
+    const add = (dur, fn) => { steps.push({ from: total, dur, fn }); total += dur; };
+    strokes.forEach((path, i) => {
+      const len = path.getTotalLength(), dab = paint[dips[i]], a = at(path, 0), from = last;
+      const col = path.getAttribute("stroke");
+      path.style.strokeDasharray = `${len} ${len}`;
+      add(550, u => mix(from, dab, ease(u)));                    // אל הפלטה
+      add(400, u => { color = col; return [dab[0] + Math.sin(u * 12) * 3, dab[1] + Math.cos(u * 12)]; }); // טבילה
+      add(550, u => { const p = mix(dab, a, ease(u)); p[1] -= Math.sin(u * Math.PI) * 14; return p; });   // אל הבד
+      add(times[i], u => at(path, u));                           // ציור
+      steps[steps.length - 1].stroke = i;
+      last = at(path, 1);
+    });
+    add(2600, u => mix(last, [180, 170], ease(Math.min(1, u * 3)))); // מתפעל מהציור
+  }
+
+  function draw(tip, t) {
+    const hand = [tip[0] + 48, tip[1] + 22];
+    const dx = hand[0] - SH[0], dy = hand[1] - SH[1];
+    const d = Math.max(3, Math.min(L1 + L2 - .1, Math.hypot(dx, dy)));
+    const a = Math.atan2(dy, dx) - Math.acos((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d));
+    const el = [SH[0] + L1 * Math.cos(a), SH[1] + L1 * Math.sin(a)];
+    $("pgArm1").setAttribute("d", `M${SH}L${el}`);
+    $("pgArm2").setAttribute("d", `M${el}L${hand}`);
+    $("pgBrush").setAttribute("d", `M${hand[0] + 9},${hand[1] + 4}L${mix(tip, hand, .2)}`);
+    $("pgHair").setAttribute("d", `M${mix(tip, hand, .2)}L${tip}`);
+    $("pgHair").style.stroke = color;
+    $("pgHand").setAttribute("cx", hand[0]);
+    $("pgHand").setAttribute("cy", hand[1]);
+    $("pgHead").setAttribute("transform", `rotate(${(150 - tip[1]) * .07} 0 -65)`);
+    $("pgEyes").setAttribute("transform", `translate(${(tip[0] - 270) / 55} ${(tip[1] - 100) / 45})`);
+    const s = .5 + .4 * Math.sin(t / 130);
+    $("pgSpark").setAttribute("transform", `translate(${tip}) scale(${s})`);
+  }
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!$("simwait").classList.contains("on")) { start = null; return; }
+    if (start === null) { build(); start = now; }
+    const t = (now - start) % total;
+    let current = steps[0];
+    steps.forEach(s => {
+      if (t >= s.from) current = s;
+      if (s.stroke === undefined) return;
+      const u = Math.max(0, Math.min(1, (t - s.from) / s.dur)), path = strokes[s.stroke];
+      path.style.strokeDashoffset = path.getTotalLength() * (1 - u);
+      path.style.visibility = u > 0 ? "visible" : "hidden";
+    });
+    draw(current.fn((t - current.from) / current.dur), t);
+  }
+  requestAnimationFrame(frame);
+})();
 
 /* ---------- סרגל תחתון: הקודם / הבא ---------- */
 $("barbtn").style.display = "none";
