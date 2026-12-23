@@ -670,7 +670,9 @@ function buildEmailHtml(type, expl, simLink) {
     <div style="direction:rtl;text-align:right;padding:12px 14px;background:#f6efdf;border:1px solid #b8935a;border-radius:8px;font-size:14px;line-height:1.7;color:#1c1917;">
       <strong>סוג התכשיט:</strong> ${esc(type)}<br>
       <strong>הנחיות הלקוח לשילוב הרכיבים:</strong><br>${esc(expl).replace(/\n/g, "<br>")}
-      ${simLink ? `<br><strong>הדמיית AI שנבחרה:</strong> <a href="${simLink}">פתיחת ההדמיה</a>` : ""}
+            ${simLink ? `<br><strong>הדמיית AI שנבחרה:</strong><br>
+      <a href="${simLink}"><img src="${simLink.replace("/upload/", "/upload/c_limit,w_360,h_360,q_auto,f_jpg/")}" width="180" alt="ההדמיה שנבחרה" style="display:block;width:180px;max-width:100%;height:auto;margin:8px 0 4px;border-radius:8px;border:1px solid #b8935a;"></a>
+      <a href="${simLink}">פתיחת ההדמיה</a>` : ""}
     </div>`;
   return html;
 }
@@ -704,7 +706,7 @@ async function submitForm(e) {
       order_items: html,
       shipping_method: "בקשת עיצוב תכשיט אישי",
       total_price: "ייקבע לאחר בדיקה",
-      customer_notes: `בקשת עיצוב אישי | סוג: ${type} | רכיבים: ${plain} | הנחיות: ${expl}` + (simLink ? ` | הדמיה: ${simLink}` : ""),
+            customer_notes: "בקשת עיצוב אישי. כל הפרטים מופיעים בפירוט שבהמשך.",
       order_id: orderId
     });
     // שמירה בגיליון
@@ -728,7 +730,7 @@ async function submitForm(e) {
     // מייל ללקוח (כשל כאן לא מבטל את הבקשה)
     try {
       await emailjs.send(EMAIL_SERVICE, TPL_CUSTOMER, {
-        to_email: email,
+      to_email: email, is_design: "1",
         customer_name: name,
         order_id: orderId,
         order_items: html,
@@ -1127,8 +1129,8 @@ submitForm = async e => {
       to_email: OWNER_EMAIL, to_name: "תכשיטי מינרל גולד",
       customer_email: email, customer_phone: phone,
       customer_address: "לא רלוונטי (בקשת עיצוב אישי)",
-      customer_notes: `בקשת עיצוב אישי | סוג: ${type} | רכיבים: ${plain} | הנחיות: ${fullExpl}` + (chosen ? ` | הדמיה: ${chosen.url}` : "")
-    });
+      customer_notes: "בקשת עיצוב אישי. כל הפרטים מופיעים בפירוט שבהמשך."
+      });
     try {
       const body = new URLSearchParams({
         custom_design: "1", request_id: orderId, name, phone, email,
@@ -1142,7 +1144,7 @@ submitForm = async e => {
     let mailed = true;
     try {
       await emailjs.send(EMAIL_SERVICE, TPL_CUSTOMER, { ...common,
-        to_email: email,
+      to_email: email, is_design: "1",
         payment_note: "קיבלנו את בקשתך לעיצוב תכשיט אישי. אנו נבדוק בעיון את הפרטים שבחרת יחד עם ההנחיות, ונבדוק איך נוכל לעצב עבורך את תכשיט החלומות. נחזור אליך בהקדם עם תשובה והצעת מחיר."
       });
     } catch (err) { mailed = false; console.error("Customer email failed:", err); }
