@@ -788,7 +788,8 @@ function openVerify(onDone) {
     <input class="f" id="otpin" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr" style="text-align:center;font-size:26px;letter-spacing:8px" aria-label="קוד אימות">
     <div class="msg" id="otpmsg" aria-live="polite"></div>
     <div class="mtools"><button type="button" class="act" id="otpok">אימות והמשך</button>
-    <button type="button" class="act" id="otpagain">שליחה חוזרת</button></div></div>`;
+    <button type="button" class="act" id="otpagain">שליחה חוזרת</button></div>
+    <p style="font-size:13px;color:var(--muted)">אם יש תקלה מתמשכת, נא להודיע לנו על כך בטופס <a href="index.html#contact" target="_blank" rel="noopener">צור קשר</a>.</p></div>`;
   document.body.append(box);
   const msg = $("otpmsg");
   const say = (t, ok) => { msg.className = "msg " + (ok ? "ok" : "err"); msg.textContent = t; };
