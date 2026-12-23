@@ -218,8 +218,7 @@ main{padding-top:6px}
   :root{--head:112px;--stick:176px}
   .top-in{height:111px;flex-wrap:wrap;padding:0 12px;align-content:center;row-gap:4px}
   .logo-link img{height:66px}
-  .snav{order:3;width:100%;justify-content:center;gap:28px}
-  .stab{font-size:10px}
+  .snav{order:3;width:100%;justify-content:center;gap:16px;white-space:nowrap}  .stab{font-size:10px}
   .stab b{width:28px;height:28px}
   .lead{display:none}
   .bar{padding-inline:10px}
@@ -867,8 +866,8 @@ q(".back").remove();
 q(".logo-link").href = "index.html#gallery";
 q(".top-in").insertAdjacentHTML("beforeend", `
   <nav class="snav" aria-label="ניווט ראשי">
-    <a href="index.html#gallery">הקולקציה</a><a href="index.html#about">אודות</a><a href="index.html#contact">צור קשר</a>
-  </nav>
+    <a href="index.html#gallery">הקולקציה</a><a href="index.html#about">אודות</a><a href="index.html#contact">צור קשר</a><a href="design-your-jewelry.html" aria-current="page">עצבו תכשיט בעצמכם</a>
+    </nav>
   <a class="cartlink" href="index.html#checkout" aria-label="עגלת הקניות">
     <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7z"/><path stroke-linecap="round" d="M9 7a3 3 0 016 0"/></svg>
     <span>${count}</span>
