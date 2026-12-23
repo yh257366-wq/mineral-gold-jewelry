@@ -1205,5 +1205,13 @@ else try { sessionStorage.removeItem(DONE); } catch (e) {}
 })();
 </script>
 <script src="simwait.js?v=4"></script>
+<script>
+(() => {
+  const box = document.getElementById("simwait");
+  new MutationObserver(() => {
+    if (box.classList.contains("on")) box.scrollIntoView({ behavior: "smooth", block: "center" });
+  }).observe(box, { attributes: true, attributeFilter: ["class"] });
+})();
+</script>
 </body>
 </html>
