@@ -3,7 +3,7 @@
   if (!container) { console.error('לא נמצא רכיב עם המזהה "simwait".'); return; }
 
   const W = 1402, H = 1122;
-  container.innerHTML = `<div class="waitframe painter-waitframe" role="status"
+  container.innerHTML = `<div class="painter-waitframe" role="status"
     aria-label="יוצרים את ההדמיה, זה לוקח כחצי דקה. נא לא לסגור ולא לרענן את הדף">
     <canvas width="${W}" height="${H}" style="display:block;width:100%;max-width:700px;height:auto;margin:0 auto;border-radius:16px"></canvas></div>`;
   const c = container.querySelector("canvas").getContext("2d");
@@ -116,6 +116,7 @@
     }
 
     function frame(now) {
+      if (!container.offsetParent) { start = undefined; requestAnimationFrame(frame); return; }
       start ??= now;
       const t = now - start, s = t / 1000, m = t % CYCLE;
       const p = calm ? 1 : clamp((m - IN) / PAINT);
