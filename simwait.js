@@ -5,7 +5,7 @@
   const W = 1402, H = 1122;
   container.innerHTML = `<div class="painter-waitframe" role="status"
     aria-label="יוצרים את ההדמיה, זה לוקח כחצי דקה. נא לא לסגור ולא לרענן את הדף">
-    <canvas width="${W}" height="${H}" style="display:block;width:100%;max-width:700px;height:auto;margin:0 auto;border-radius:16px"></canvas></div>`;
+    <canvas width="${W}" height="${H}" style="display:block;width:100%;max-width:300px;height:auto;margin:0 auto;border-radius:16px"></canvas></div>`;
   const c = container.querySelector("canvas").getContext("2d");
   const make = (w, h) => Object.assign(document.createElement("canvas"), { width: w, height: h });
 
