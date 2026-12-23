@@ -434,7 +434,10 @@ I(gG,"G6","חרוזי צ'יפס צבעוניים");
 I(gG,"G7","חרוזי טורקיז");
 I(gG,"G8","חרוזי ג'ספר אדום","6-9 מ\"מ");
 
-const materials = groups.flatMap(g => g.items);
+// הסתרה זמנית עד לצילום. כדי להציג פריט, מוחקים אותו מהרשימה
+const HIDDEN = ["C7","C8","C9","C10","C11","C12","C13","C14"];
+groups.forEach(g => { g.items = g.items.filter(m => !HIDDEN.includes(m.sku)); });
+  const materials = groups.flatMap(g => g.items);
 
 const selected = new Map();
 let query = "";
