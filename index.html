@@ -149,12 +149,12 @@ input[type=number].qty-input { -moz-appearance: textfield; }
     
     <!-- ניווט כהה -->
     <nav class="bg-[#0b0a09] border-b border-[#b8935a]/60" aria-label="ניווט ראשי">
-        <div class="max-w-7xl mx-auto px-4 md:px-6 h-[112px] md:h-[92px] flex flex-wrap md:flex-nowrap content-center items-center justify-between">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 h-[100px] min-[560px]:h-[92px] flex flex-wrap min-[560px]:flex-nowrap content-center items-center justify-between">
             <a class="cursor-pointer flex items-center" onclick="showView('gallery')" aria-label="דף הבית של מינרל גולד">
-                <img src="./images/logo.png" alt="תכשיטי מינרל גולד" class="h-[76px] object-contain" onerror="this.outerHTML='<span class=\'text-2xl font-serif tracking-tight font-bold text-[#e6cfa3]\'>מינרל גולד</span>'">
+                <img src="./images/logo.png" alt="תכשיטי מינרל גולד" class="h-[56px] md:h-[76px] object-contain" onerror="this.outerHTML='<span class=\'text-2xl font-serif tracking-tight font-bold text-[#e6cfa3]\'>מינרל גולד</span>'">
             </a>
 
-            <div class="order-3 w-full flex justify-center gap-4 whitespace-nowrap md:order-none md:w-auto md:gap-10">
+            <div class="order-3 w-full flex justify-center gap-4 whitespace-nowrap min-[560px]:order-none min-[560px]:w-auto md:gap-10">
                 <a onclick="showView('gallery')" class="nav-link cursor-pointer">הקולקציה</a>
                 <a onclick="showView('about')" class="nav-link cursor-pointer">אודות</a>
                 <a onclick="showView('contact')" class="nav-link cursor-pointer">צור קשר</a>
