@@ -76,10 +76,22 @@ body{font-family:'Heebo',sans-serif;color:var(--ink);direction:rtl}
 .contact a{display:block;color:var(--gold2);text-decoration:none;font-size:15px;letter-spacing:.06em;margin:2.5mm 0;direction:ltr}
 /* עמודי עיצוב אישי */
 .dbody{position:absolute;top:21mm;bottom:17mm;right:16mm;left:16mm;overflow:hidden}
-.how{height:58mm;margin-bottom:4mm;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--gold);background:rgba(255,255,255,.55);padding:4mm 6mm;text-align:center}
-.how h2{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:24px;line-height:1.2;color:#7a5a12}
-.how p{font-size:11px;line-height:1.55;margin-top:1.5mm}
-.how ol{text-align:right;font-size:11px;line-height:1.6;margin:2mm 5mm 0}
+.dhero{height:22mm;text-align:center}
+.dhero .orn{color:var(--gold);font-size:11px;letter-spacing:1em;line-height:4mm}
+.dhero h2{display:inline-block;font-family:'Suez One','Frank Ruhl Libre',serif;font-weight:400;font-size:36px;line-height:1.25;background-image:linear-gradient(135deg,#6f5010,#c49a34 45%,#7a5a12)}
+.dhero p{display:flex;align-items:center;justify-content:center;gap:4mm;font-family:'Frank Ruhl Libre',serif;font-size:13px;color:#7a5a12;line-height:1.3}
+.dhero p::before,.dhero p::after{content:'';width:28mm;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.how{height:62mm;margin-bottom:4mm;display:flex;flex-direction:column;justify-content:center;gap:2mm;border:1px solid var(--gold);background:rgba(255,255,255,.55);padding:3mm 6mm;text-align:center;font-size:11px;line-height:1.5}
+.how h3{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:17px;line-height:1.3}
+.pills{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.pill{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5mm;border:1px solid;border-radius:3mm;padding:2mm 3mm;line-height:1.4}
+.pill i{width:5.5mm;height:5.5mm;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;color:#fff}
+.p1{background:#faf2e1;border-color:#ecd9ae}.p1 i{background:#b8935a}
+.p2{background:#f0f1f3;border-color:#d9dce1}.p2 i{background:#8b93a1}
+.p3{background:#fceef1;border-color:#f3d3db}.p3 i{background:#d9708c}
+.notice{background:#f6eedd;border:1px solid #cbb27f;border-radius:3mm;padding:1.2mm 3mm}
+.notice b{display:block}
+.how h4{font-size:12.5px;color:#7a5a12}
 .how a{color:var(--wine);font-weight:700;text-decoration:none}
 .dtitle{height:8mm;display:flex;align-items:center;gap:3mm;font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:14px}
 .dtitle::after{content:'';flex:1;height:1px;background:var(--gold)}
@@ -305,21 +317,26 @@ const DESIGN_URL="https://mineral-gold.co.il/design-your-jewelry.html";
 const DESIGN_MAIL="info@mineral-gold.co.il";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-const HOW=`<div class="how">
-  <h2>עצבו תכשיט בעצמכם</h2>
-  <p>בחרו מהרכיבים שבעמודים אלו, ואנו נהפוך אותם לתכשיט בעבודת יד, לפי ההנחיות שלכם.</p>
-  <ol>
-    <li>רשמו את המק"ט של כל רכיב שבחרתם ואת הכמות.</li>
-    <li>ציינו את סוג התכשיט ותארו כיצד לשלב בין הרכיבים.</li>
-    <li>שלחו אל <a href="mailto:${DESIGN_MAIL}?subject=${encodeURIComponent('בקשה לעיצוב אישי')}">${DESIGN_MAIL}</a> בצירוף שם וטלפון.</li>
-    <li>נבדוק את הבקשה ונחזור אליכם עם תשובה והצעת מחיר. השליחה אינה מחייבת.</li>
-  </ol>
-  <p>אפשר גם להזמין ישירות <a href="${DESIGN_URL}">באתר, בדף "עצבו תכשיט בעצמכם"</a></p>
+const HOW=`<div class="dhero">
+  <div class="orn">✦✦✦</div>
+  <h2 class="gold-text">עצבו את התכשיט שלכם</h2>
+  <p>אתם מעצבים, ואנחנו מייצרים</p>
+</div>
+<div class="how">
+  <h3>דמיינתם תכשיט אחר? בעיצוב אישי זה אפשרי</h3>
+  <h4>איך זה עובד?</h4>
+  <div class="pills">
+    <div class="pill p1"><i>1</i><span>בחרו אבנים וחומרי גלם<br>(מאלו המופיעים בעמודים הבאים)</span></div>
+    <div class="pill p2"><i>2</i><span>כתבו לנו מייל עם המק"ט של הרכיבים<br><a href="mailto:${DESIGN_MAIL}?subject=${encodeURIComponent('בקשה לעיצוב אישי')}">${DESIGN_MAIL}</a></span></div>
+    <div class="pill p3"><i>3</i><span>הוסיפו הסבר קצר<br>איך ייראה התכשיט שלכם</span></div>
+  </div>
+  <div>ואנחנו נבדוק את הבקשה, ונחזור אליכם עם תשובה והצעת מחיר.<br>אפשר גם להזמין <a href="${DESIGN_URL}">ישירות באתר</a></div>
+  <div class="notice">הפנייה אינה מחייבת אתכם לרכוש.<b>תכשיט שיוצר לפי בקשתכם אינו ניתן לביטול.</b></div>
 </div>`;
 
 function designPages(groups){
   const MAX=253, COLS=10, TITLE=8, ROW=28;   // מידות במ"מ
-  const pages=[HOW]; let used=62;
+    const pages=[HOW]; let used=88;
   const newPage=()=>{pages.push('');used=0;};
   groups.forEach(g=>{
     for(let i=0;i<g.items.length;i+=COLS){
