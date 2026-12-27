@@ -74,6 +74,21 @@ body{font-family:'Heebo',sans-serif;color:var(--ink);direction:rtl}
 .contact p{font-weight:300;font-size:14px;color:#d8cdb6;margin-bottom:10mm}
 .contact .rule{width:60mm;margin:0 auto 10mm}
 .contact a{display:block;color:var(--gold2);text-decoration:none;font-size:15px;letter-spacing:.06em;margin:2.5mm 0;direction:ltr}
+/* עמודי עיצוב אישי */
+.dbody{position:absolute;top:21mm;bottom:17mm;right:16mm;left:16mm;overflow:hidden}
+.how{height:58mm;margin-bottom:4mm;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--gold);background:rgba(255,255,255,.55);padding:4mm 6mm;text-align:center}
+.how h2{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:24px;line-height:1.2;color:#7a5a12}
+.how p{font-size:11px;line-height:1.55;margin-top:1.5mm}
+.how ol{text-align:right;font-size:11px;line-height:1.6;margin:2mm 5mm 0}
+.how a{color:var(--wine);font-weight:700;text-decoration:none}
+.dtitle{height:8mm;display:flex;align-items:center;gap:3mm;font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:14px}
+.dtitle::after{content:'';flex:1;height:1px;background:var(--gold)}
+.drow{height:28mm;display:grid;grid-template-columns:repeat(10,1fr);gap:1.5mm}
+.dcell{text-align:center;overflow:hidden;min-width:0}
+.dcell img{width:15mm;height:15mm;object-fit:contain;background:#fff;border:1px solid rgba(176,138,46,.4)}
+.dsku{font-size:8px;font-weight:700;color:#7a5a12;line-height:1.2}
+.dname{font-size:7px;line-height:1.2;max-height:3.6em;overflow:hidden}
+.dsize{font-size:6.5px;line-height:1.2;color:var(--mute)}
 </style></head>
 <body><div id="root"></div>
 <script>
@@ -283,4 +298,57 @@ function render(){
   root.innerHTML=h;
 }
 render();
+
+// ===== עמודי עיצוב אישי: נטענים מהגיליון =====
+const SHEET_URL="https://script.google.com/macros/s/AKfycbxlEVCMWR0VA0P9L3khC9XNHNcmoaYdQswZKjEOBtVTr9U3xB2QdeWt6lnhcxxZWcPC/exec";
+const DESIGN_URL="https://mineral-gold.co.il/design-your-jewelry.html";
+const DESIGN_MAIL="info@mineral-gold.co.il";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const HOW=`<div class="how">
+  <h2>עצבו תכשיט בעצמכם</h2>
+  <p>בחרו מהרכיבים שבעמודים אלו, ואנו נהפוך אותם לתכשיט בעבודת יד, לפי ההנחיות שלכם.</p>
+  <ol>
+    <li>רשמו את המק"ט של כל רכיב שבחרתם ואת הכמות.</li>
+    <li>ציינו את סוג התכשיט ותארו כיצד לשלב בין הרכיבים.</li>
+    <li>שלחו אל <a href="mailto:${DESIGN_MAIL}?subject=${encodeURIComponent('בקשה לעיצוב אישי')}">${DESIGN_MAIL}</a> בצירוף שם וטלפון.</li>
+    <li>נבדוק את הבקשה ונחזור אליכם עם תשובה והצעת מחיר. השליחה אינה מחייבת.</li>
+  </ol>
+  <p>אפשר גם להזמין ישירות <a href="${DESIGN_URL}">באתר, בדף "עצבו תכשיט בעצמכם"</a></p>
+</div>`;
+
+function designPages(groups){
+  const MAX=253, COLS=10, TITLE=8, ROW=28;   // מידות במ"מ
+  const pages=[HOW]; let used=62;
+  const newPage=()=>{pages.push('');used=0;};
+  groups.forEach(g=>{
+    for(let i=0;i<g.items.length;i+=COLS){
+      let needTitle=i===0;
+      if(used+ROW+(needTitle?TITLE:0)>MAX){newPage();needTitle=true;}
+      if(needTitle){pages[pages.length-1]+=`<div class="dtitle">${esc(g.title)}${i?' (המשך)':''}</div>`;used+=TITLE;}
+      pages[pages.length-1]+=`<div class="drow">${g.items.slice(i,i+COLS).map(m=>`<div class="dcell">
+        <img src="${IMG}materials/${m.sku}.png" alt="">
+        <div class="dsku">${m.sku}</div><div class="dname">${esc(m.name)}</div><div class="dsize">${esc(m.size)}</div></div>`).join('')}</div>`;
+      used+=ROW;
+    }
+  });
+  return pages;
+}
+
+async function addDesignPages(){
+  const res=await fetch(SHEET_URL,{method:'POST',body:new URLSearchParams({catalog_req:'1'})});
+  const r=await res.json();
+  if(!r.ok) throw new Error(r.error);
+  const contact=document.querySelector('.contact');
+  designPages(r.groups).forEach(body=>contact.insertAdjacentHTML('beforebegin',
+    `<section class="page"><div class="head"><b>מינרל גולד</b><span>MINERAL GOLD</span></div>
+     <div class="dbody">${body}</div>
+     <div class="foot"><span>mineral-gold.co.il</span><span dir="ltr"></span></div></section>`));
+  const all=document.querySelectorAll('.page');
+  all.forEach((pg,i)=>{const n=pg.querySelector('.foot span[dir]'); if(n) n.textContent=(i+1)+' / '+all.length;});
+  await Promise.all([...document.images].map(im=>im.decode().catch(()=>{})));
+}
+addDesignPages()
+  .then(()=>window.designStatus='ok')
+  .catch(e=>{console.error(e);window.designStatus='error';});
 </script></body></html>
