@@ -21,7 +21,7 @@ async function getResized(url) {
 
   const out = await sharp(input)
     .rotate()
-    .resize({ width: IMG_WIDTH, withoutEnlargement: true })
+    .resize({ width: url.includes('/images/materials/') ? 300 : IMG_WIDTH, withoutEnlargement: true })
     .flatten({ background: BG })
     .jpeg({ quality: IMG_QUALITY, mozjpeg: true })
     .toBuffer();
@@ -63,12 +63,14 @@ async function getResized(url) {
 
     const templateUrl = pathToFileURL(path.join(__dirname, 'pdf-template.html')).href;
     console.log('Loading pdf-template.html...');
-    await page.goto(templateUrl, { waitUntil: 'networkidle0', timeout: 60000 });
+    await page.goto(templateUrl, { waitUntil: 'networkidle0', timeout: 180000 });
 
     await page.waitForSelector('.item', { timeout: 10000 }).catch(() => {
       console.log('לא נמצאו פריטי מוצרים בזמן הקצוב, מפיק PDF לפי המצב הקיים.');
     });
     await new Promise(r => setTimeout(r, 2000));
+    const status = await page.waitForFunction(() => window.designStatus, { timeout: 90000 });
+    if ((await status.jsonValue()) !== 'ok') throw new Error('design pages failed to load');
 
     console.log('Generating PDF...');
     const pdfPath = path.join(__dirname, 'catalog.pdf');
