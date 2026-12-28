@@ -283,7 +283,9 @@ async function addDesignPages(){
 const CATEGORY_ORDER=['אבנים חלקות','אבנים גולמיות','חרוזי אבן ופנינים','קבושונים','חישוקים ומבנים מעוצבים'];
 async function loadProducts(){
   const res=await fetch(SHEET_URL,{method:'POST',body:new URLSearchParams({products_req:'1'})});
-  const r=await res.json();
+  const txt=await res.text();
+  console.log('loadProducts: '+res.status+' '+txt.slice(0,300));
+  const r=JSON.parse(txt);
   if(!r.ok || !r.products || !r.products.length) throw new Error(r.error||'no products');
   const rank=p=>{const i=CATEGORY_ORDER.indexOf(p.category);return i<0?CATEGORY_ORDER.length:i;};
   products=r.products.sort((a,b)=>rank(a)-rank(b)||a.sku.localeCompare(b.sku));
