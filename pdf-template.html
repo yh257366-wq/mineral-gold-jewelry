@@ -266,7 +266,9 @@ function designPages(groups){
 
 async function addDesignPages(){
   const res=await fetch(SHEET_URL,{method:'POST',body:new URLSearchParams({catalog_req:'1'})});
-  const r=await res.json();
+    const txt=await res.text();
+  console.log('products: '+res.status+' '+txt.slice(0,300));
+  const r=JSON.parse(txt);
   if(!r.ok) throw new Error(r.error);
   const contact=document.querySelector('.contact');
   designPages(r.groups).forEach(body=>contact.insertAdjacentHTML('beforebegin',
