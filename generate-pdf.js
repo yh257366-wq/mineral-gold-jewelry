@@ -40,6 +40,7 @@ async function getResized(url) {
     });
 
     const page = await browser.newPage();
+    page.on('console', m => console.log('PAGE:', m.text()));
     await page.setViewport({ width: 1280, height: 1000, deviceScaleFactor: 1 });
 
     // הקטנת תמונות בזמן הטעינה (האתר עצמו נשאר עם התמונות המקוריות)
