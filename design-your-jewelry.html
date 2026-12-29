@@ -930,6 +930,7 @@ async function loadProducts() {
     $("cgrid").textContent = "לא הצלחנו לטעון את הקולקציה. אפשר להמשיך לשלב הבא.";
   }
 }
+  function renderProducts() {
   const types = ["הכל", ...new Set(products.map(p => p.type))];
   $("cchips").innerHTML = types.map(t => `<button type="button" class="chip ${t === filter ? "on" : ""}" data-type="${esc(t)}">${esc(t)}</button>`).join("");
   $("cgrid").innerHTML = products.filter(p => filter === "הכל" || p.type === filter).map(p => {
