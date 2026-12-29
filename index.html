@@ -2029,9 +2029,11 @@ async function finalizeOrder(order, mode) {
     }
 
     try {
-        await fetch(CORRECT_GOOGLE_URL, { method: "POST", body: formData, mode: "no-cors" })
-            .catch(err => console.error("Google Sheets Error:", err));
-
+            // הזמנה ששולמה כבר נרשמה בגיליון ע"י סקריפט התשלום
+        if (!order.sheetSaved) {
+            await fetch(CORRECT_GOOGLE_URL, { method: "POST", body: formData, mode: "no-cors" })
+                .catch(err => console.error("Google Sheets Error:", err));
+        }
         // מייל לבעל החנות
         await emailjs.send("service_5lsrr43", "template_lw08urn", {
             to_email: "yh257366@gmail.com",
