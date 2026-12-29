@@ -915,22 +915,21 @@ stepsNav.addEventListener("click", e => {
   if (b && !done) go(Number(b.dataset.n));
 });
 
-/* ---------- שלב 2: תכשיט לדוגמה (נקרא ישירות מ-index.html) ---------- */
+/* ---------- שלב 2: תכשיט לדוגמה (נטען מהגיליון) ---------- */
 async function loadProducts() {
   if (products) return renderProducts();
   $("cgrid").textContent = "טוען את הקולקציה...";
   try {
-    const text = await (await fetch("index.html", { cache: "no-cache" })).text();
-    const found = text.match(/const products\s*=\s*(\[[\s\S]*?\n\];)/);
-    products = new Function("return " + found[1].replace(/;$/, ""))();
-    products.sort((a, b) => a.sku.localeCompare(b.sku));
+    const res = await fetch(SHEET_URL, { method: "POST", body: new URLSearchParams({ products_req: "1" }) });
+    const data = await res.json();
+    if (!data.ok || !data.products || !data.products.length) throw new Error(data.error || "no products");
+    products = data.products.sort((a, b) => a.sku.localeCompare(b.sku));
     renderProducts();
   } catch (err) {
     console.error("Collection load failed:", err);
     $("cgrid").textContent = "לא הצלחנו לטעון את הקולקציה. אפשר להמשיך לשלב הבא.";
   }
 }
-function renderProducts() {
   const types = ["הכל", ...new Set(products.map(p => p.type))];
   $("cchips").innerHTML = types.map(t => `<button type="button" class="chip ${t === filter ? "on" : ""}" data-type="${esc(t)}">${esc(t)}</button>`).join("");
   $("cgrid").innerHTML = products.filter(p => filter === "הכל" || p.type === filter).map(p => {
