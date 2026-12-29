@@ -37,7 +37,9 @@ body{font-family:'Heebo',sans-serif;color:var(--ink);direction:rtl}
 /* product pages */
 .head{position:absolute;top:11mm;right:16mm;left:16mm;display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.3em;color:var(--mute)}
 .head b{font-family:'Frank Ruhl Libre',serif;letter-spacing:.12em;font-size:13px;font-weight:700}
-.foot{position:absolute;bottom:9mm;right:16mm;left:16mm;display:flex;justify-content:space-between;font-size:10px;color:var(--mute);letter-spacing:.12em}
+.head .cat{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:'Suez One','Frank Ruhl Libre',serif;font-size:22px;letter-spacing:.04em;color:#7a5a12}
+.head .cat::before,.head .cat::after{content:'✦';font-size:10px;margin:0 3mm;color:var(--gold);vertical-align:middle}
+  .foot{position:absolute;bottom:9mm;right:16mm;left:16mm;display:flex;justify-content:space-between;font-size:10px;color:var(--mute);letter-spacing:.12em}
 .list{position:absolute;top:21mm;bottom:17mm;right:16mm;left:16mm;display:grid;grid-template-rows:repeat(3,1fr);gap:0}
 .item{display:flex;gap:9mm;align-items:center;border-top:1px solid rgba(176,138,46,.4);padding:4.5mm 0}
 .item:first-child{border-top:none}
@@ -199,7 +201,21 @@ function itemHtml(p,i){
 
 function render(){
   const root=document.getElementById("root");
-  const per=3, pages=Math.ceil(products.length/per), total=pages+2;
+  const per=3;
+
+  // קיבוץ לפי קטגוריה (הסדר נקבע ב-CATEGORY_ORDER)
+  const groups=new Map();
+  products.forEach(p=>{
+    const cat=p.category||'תכשיטים נוספים';
+    if(!groups.has(cat)) groups.set(cat,[]);
+    groups.get(cat).push(p);
+  });
+  const sheets=[];
+  groups.forEach((items,cat)=>{
+    for(let i=0;i<items.length;i+=per) sheets.push({cat,cont:i>0,items:items.slice(i,i+per)});
+  });
+
+  const total=sheets.length+2;
   let h=`<section class="page cover"><div class="frame"></div>
     <img src="${LOGO}" alt="מינרל גולד">
     <div class="eyebrow">MINERAL GOLD</div>
@@ -207,12 +223,12 @@ function render(){
     <div class="sub">אבני חן טבעיות · עבודת יד</div>
     <div class="rule"></div>
     ${SALE_ACTIVE ? hanukkahBanner() : ''}</section>`;
-  for(let pg=0;pg<pages;pg++){
-    const chunk=products.slice(pg*per,pg*per+per);
-    h+=`<section class="page"><div class="head"><b>מינרל גולד</b><span>MINERAL GOLD</span></div>
-      <div class="list">${chunk.map((p,i)=>itemHtml(p,pg*per+i)).join("")}</div>
+  let n=0;
+  sheets.forEach((s,pg)=>{
+    h+=`<section class="page"><div class="head"><b>מינרל גולד</b><span class="cat">${s.cat}${s.cont?' · המשך':''}</span><span>MINERAL GOLD</span></div>
+      <div class="list">${s.items.map(p=>itemHtml(p,n++)).join("")}</div>
       <div class="foot"><span>mineral-gold.co.il</span><span dir="ltr">${pg+2} / ${total}</span></div></section>`;
-  }
+  });
   h+=`<section class="page contact"><div class="frame"></div>
     <img src="${LOGO}" alt="מינרל גולד">
     <h2 class="gold-text">מעוניינים להזמין?</h2>
@@ -222,8 +238,8 @@ function render(){
     <a href="https://mineral-gold.co.il/">mineral-gold.co.il</a></section>`;
   root.innerHTML=h;
 }
-
-// ===== עמודי עיצוב אישי: נטענים מהגיליון =====
+  
+  // ===== עמודי עיצוב אישי: נטענים מהגיליון =====
 const SHEET_URL="https://script.google.com/macros/s/AKfycbxlEVCMWR0VA0P9L3khC9XNHNcmoaYdQswZKjEOBtVTr9U3xB2QdeWt6lnhcxxZWcPC/exec";
 const DESIGN_URL="https://mineral-gold.co.il/design-your-jewelry.html";
 const DESIGN_MAIL="info@mineral-gold.co.il";
