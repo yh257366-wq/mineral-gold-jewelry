@@ -33,13 +33,7 @@ async function getResized(url) {
 (async () => {
   let browser;
   try {
-      for (const key of ['catalog_req', 'products_req']) {
-      const res = await fetch('https://script.google.com/macros/s/AKfycbxlEVCMWR0VA0P9L3khC9XNHNcmoaYdQswZKjEOBtVTr9U3xB2QdeWt6lnhcxxZWcPC/exec',
-        { method: 'POST', body: new URLSearchParams({ [key]: '1' }) });
-      const text = (await res.text()).replace(/<(style|script)[\s\S]*?<\/\1>|<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-      console.log('CHECK', key, res.status, text.slice(0, 400));
-    }
-    console.log('Starting Puppeteer...');
+     console.log('Starting Puppeteer...');
     browser = await puppeteer.launch({
       protocolTimeout: 180000,
       args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage']
