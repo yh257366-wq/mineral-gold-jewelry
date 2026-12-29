@@ -1165,7 +1165,145 @@ function showDone(page) {
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
-/* ---------- התחלה ---------- */
+/* =====================================================================
+   תוספות: קטגוריות, חיצי הדפדפן, כפתורי הסרה, בחירת כמה הדמיות
+   ===================================================================== */
+document.head.append(make("style", { textContent: `
+  .xbtn{margin-inline-start:auto;flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1px solid #b91c1c;background:#fff;color:#b91c1c;font-size:18px;line-height:1;cursor:pointer}
+  .cat-title{grid-column:1/-1;font-family:'Frank Ruhl Libre',serif;text-align:center;font-size:1.25rem;margin:14px 0 0;border-bottom:1px solid var(--line);padding-bottom:4px}
+` }));
+
+/* ---------- 1. התכשיטים לדוגמה לפי קטגוריות, כמו באתר הראשי ---------- */
+const CATS = ["אבנים חלקות", "אבנים גולמיות", "חרוזי אבן ופנינים", "קבושונים", "חישוקים ומבנים מעוצבים", "תכשיטים נוספים"];
+const catOf = p => CATS.includes(String(p.category || "").trim()) ? String(p.category).trim() : CATS[CATS.length - 1];
+renderProducts = () => {
+  const types = ["הכל", ...new Set(products.map(p => p.type))];
+  $("cchips").innerHTML = types.map(t => `<button type="button" class="chip ${t === filter ? "on" : ""}" data-type="${esc(t)}">${esc(t)}</button>`).join("");
+  const list = products.filter(p => filter === "הכל" || p.type === filter);
+  $("cgrid").innerHTML = CATS.map(cat => {
+    const items = list.filter(p => catOf(p) === cat);
+    if (!items.length) return "";
+    return `<h3 class="cat-title">✦ ${cat} (${items.length}) ✦</h3>` + items.map(p => {
+      const on = ref && ref.sku === p.sku;
+      return `<div class="ccard ${on ? "sel" : ""}">
+        <img src="${p.img}" alt="${esc(p.title)}" loading="lazy" data-view="${p.img}" data-title="${esc(p.title)}">
+        <span>${esc(p.title)}</span><span class="sku">מק"ט ${p.sku}</span>
+        <button type="button" data-ref="${p.sku}">${on ? "נבחר ✓ (ביטול)" : "דומה לזה"}</button>
+      </div>`;
+    }).join("");
+  }).join("");
+};
+
+/* ---------- 3+4. כפתורי הסרה בשלבים 3 ו-5 ---------- */
+function addX(el, label, onClick) {
+  const b = make("button", { type: "button", className: "xbtn", textContent: "×", onclick: onClick });
+  b.setAttribute("aria-label", label);
+  el.append(b);
+}
+function removeRef() {
+  ref = null;
+  renderRefbox();
+  if (step === 5) renderReview();
+  updateNav();
+  save();
+}
+const baseRefbox = renderRefbox;
+renderRefbox = () => {
+  baseRefbox();
+  const el = refbox.querySelector(".refbox");
+  if (el) addX(el, "הסרת התכשיט לדוגמה", removeRef);
+};
+function renderReview() {
+  rev.innerHTML = reviewHtml();
+  const rows = rev.querySelectorAll(".srow");
+  selectedList().forEach(([m], i) => addX(rows[i], "הסרת " + m.name, () => {
+    setQty(m.sku, 0);
+    if (selected.size) renderReview(); else go(5);
+  }));
+  const el = rev.querySelector(".refbox");
+  if (el) addX(el, "הסרת התכשיט לדוגמה", removeRef);
+}
+
+/* ---------- 5. בחירת כמה הדמיות (המזהים נשמרים מופרדים בפסיק) ---------- */
+const chosenList = () => chosenSim ? chosenSim.split(",") : [];
+chooseSim = id => {
+  if (id === null) chosenSim = null;
+  else {
+    const set = new Set(chosenList());
+    if (set.has(id)) set.delete(id); else set.add(id);
+    chosenSim = [...set].join(",") || null;
+  }
+  renderSims();
+};
+const baseMakeSim = makeSim;
+makeSim = async () => {
+  const before = chosenList(), n = sims.length;
+  await baseMakeSim();
+  if (sims.length > n) {
+    chosenSim = [...before, sims[sims.length - 1].simId].join(",");
+    renderSims();
+  }
+};
+const baseRenderSims = renderSims;
+renderSims = () => {
+  baseRenderSims();
+  const ids = chosenList();
+  $("simgrid").querySelectorAll(".simcard").forEach((card, i) => {
+    const on = ids.includes(sims[i].simId);
+    card.classList.toggle("sel", on);
+    card.querySelector("[data-simpick]").textContent = on ? "נבחרה ✓ (ביטול)" : "בחירה לבקשה";
+  });
+};
+const baseReviewHtml = reviewHtml;
+reviewHtml = () => {
+  const html = baseReviewHtml();
+  const picked = sims.filter(s => chosenList().includes(s.simId));
+  if (!picked.length) return html;
+  return html.slice(0, html.lastIndexOf("<h3>ההדמיה שנבחרה</h3>")) +
+    "<h3>ההדמיות שנבחרו</h3>" +
+    picked.map(s => `<img class="big" src="${s.url}" alt="הדמיה שנבחרה" data-ai="${s.url}" style="margin-bottom:8px">`).join("") +
+    `<div class="ainote">${AI_NOTE}</div>`;
+};
+const baseEmailHtml = buildEmailHtml;
+buildEmailHtml = (type, expl, link) => {
+  const links = link ? link.split(" ") : [];
+  if (links.length < 2) return baseEmailHtml(type, expl, link);
+  const pics = links.map((u, i) => `<a href="${u}"><img src="${u.replace("/upload/", "/upload/c_limit,w_360,h_360,q_auto,f_jpg/")}" width="180" alt="הדמיה ${i + 1}" style="display:block;width:180px;max-width:100%;height:auto;margin:8px 0 4px;border-radius:8px;border:1px solid #b8935a;"></a><a href="${u}">פתיחת הדמיה ${i + 1}</a><br>`).join("");
+  return baseEmailHtml(type, expl, "").replace(/<\/div>\s*$/, () => `<br><strong>הדמיות AI שנבחרו:</strong><br>${pics}</div>`);
+};
+const baseSubmit = submitForm;
+submitForm = async e => {
+  e.preventDefault();
+  const ids = chosenList();
+  if (ids.length < 2) return baseSubmit(e);
+  // כמה הדמיות: מצרפים אותן כרשומה זמנית אחת לשליחה
+  const combined = { simId: chosenSim, url: ids.map(id => sims.find(s => s.simId === id)).filter(Boolean).map(s => s.url).join(" ") };
+  sims.push(combined);
+  try { await baseSubmit(e); }
+  finally { const i = sims.indexOf(combined); if (i > -1) sims.splice(i, 1); }
+};
+
+/* ---------- 2. חיצי "אחורה" ו"קדימה" של הדפדפן ---------- */
+const baseGo = go;
+go = (n, silent, fromPop) => {
+  baseGo(n, silent);
+  if (step === 5) renderReview();
+  if (fromPop || !history.state) history.replaceState({ step }, "");
+  else if (history.state.step !== step) history.pushState({ step }, "");
+};
+window.addEventListener("popstate", e => {
+  if (done) return location.replace("index.html");
+  if (!e.state || !e.state.step) return;
+  closeZoom();
+  const otp = $("otp");
+  if (otp) otp.remove();
+  go(e.state.step, false, true);
+});
+if (!history.state) {       // חזרה לדף באמצע התהליך: משלימים את השלבים הקודמים
+  history.replaceState({ step: 1 }, "");
+  for (let i = 2; i <= step; i++) history.pushState({ step: i }, "");
+}
+  /* ---------- התחלה ---------- */
 function measure() {
   const head = q(".top").offsetHeight;
   document.documentElement.style.setProperty("--head", head + "px");
