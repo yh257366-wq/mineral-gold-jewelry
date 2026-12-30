@@ -190,6 +190,8 @@ main{padding-top:6px}
 /* הדמיה */
 .ainote{background:#fff4d6;border:2px solid #b45309;color:#5c2d06;border-radius:12px;padding:12px 16px;margin:8px 0 14px;font-weight:700;text-align:center;line-height:1.6}
 .simtip{margin-top:10px;font-size:13px;background:var(--gold-soft);border-radius:10px;padding:10px 12px}
+.msg.limit{white-space:pre-line;text-align:center;line-height:1.8;color:#5c3d0a;background:linear-gradient(135deg,#fdf6e3,#f6e3b4);border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:4px;border-radius:14px;padding:16px 18px;margin:18px 4px}
+:has(> .msg.limit) > .simtip{display:none}
 .simcard .simnum{font-weight:700;font-size:14px;margin-top:4px}
 .simwait.on{display:block;margin-top:14px;text-align:center}
 .waitframe{border:3px double var(--gold);border-radius:18px;background:#0b0a09;color:var(--gold-light);padding:14px 18px;font-size:15px;font-weight:500}
@@ -511,10 +513,16 @@ let sims = [];          // [{ simId, fileId, image }]
 let chosenSim = null;   // simId שנבחר לצירוף לבקשה
 let simBusy = false;
 
-function limitText(days) {
-  const when = days === 1 ? "בעוד יום" : days === 2 ? "בעוד יומיים" : days > 2 ? `בעוד ${days} ימים` : "בהמשך";
-  return `מכסת ההדמיות שלכם נוצלה במלואה. הדמיה נוספת תתאפשר ${when}. נשמח לקבל את בקשת העיצוב שלכם גם בלי הדמיה נוספת, להמשך עברו לשלב הבא. זקוקים להדמיות נוספות כבר עכשיו? פנו אלינו דרך "צור קשר" ונבדוק את הבקשה.`;
+function showLimit(days) {
+  const m = $("simmsg");
+  m.className = "msg limit";
+  m.textContent = limitText(days);
+  $("simbtn").disabled = true;
 }
+  function limitText(days) {
+  const when = days === 1 ? "בעוד יום" : days === 2 ? "בעוד יומיים" : days > 2 ? `בעוד ${days} ימים` : "בהמשך";
+  return `מכסת ההדמיות שלכם נוצלה במלואה. הדמיה נוספת תתאפשר ${when}. נשמח לקבל את בקשת העיצוב שלכם גם בלי הדמיה נוספת, להמשך עברו לשלב הבא.\nזקוקים להדמיות נוספות כבר עכשיו? פנו אלינו דרך "צור קשר" ונבדוק את הבקשה.`;
+  }
 const SIM_ERRORS = {
   bad_contact: "יש להזין טלפון נייד תקין (05XXXXXXXX) ואימייל תקין.",
   bad_input: "נא לבחור סוג תכשיט, לכתוב הנחיות של 15 תווים לפחות, ולבחור עד " + SIM_MAX_COMPS + " רכיבים שונים.",
@@ -543,10 +551,11 @@ async function checkQuota() {
   try {
     const r = await simPost({ sim_action: "quota", phone, email });
     if (r.ok) {
+    if (r.left <= 0) return showLimit(r.days);
       const m = $("simmsg");
       m.className = "msg";
-      m.textContent = r.left > 0 ? `נותרו לכם ${r.left} הדמיות מתוך ${r.limit} לשבוע.` : limitText(r.days);
-      $("simbtn").disabled = r.left <= 0;
+      m.textContent = `נותרו לכם ${r.left} הדמיות מתוך ${r.limit} לשבוע.`;
+      $("simbtn").disabled = false;
     }
   } catch (err) { console.error("Quota check failed:", err); }
 }
@@ -581,7 +590,8 @@ async function makeSim() {
       skus
     });
     if (!r.ok) {
-      fail(r.error === "limit_user" ? limitText(r.days) : SIM_ERRORS[r.error] || SIM_ERRORS.failed);
+      if (r.error === "limit_user") showLimit(r.days);
+      else fail(SIM_ERRORS[r.error] || SIM_ERRORS.failed);
     } else {
       sims.push({ simId: r.simId, fileId: r.fileId, url: r.url, image: r.image });
       chosenSim = r.simId;
@@ -593,6 +603,7 @@ async function makeSim() {
       $("simbtn").disabled = r.left <= 0;
       simBusy = false;
       $("simwait").classList.remove("on");
+      if (r.left <= 0) checkQuota();
       return;
     }
   } catch (err) {
@@ -600,7 +611,7 @@ async function makeSim() {
     fail(SIM_ERRORS.failed);
   }
   simBusy = false;
-  $("simbtn").disabled = false;
+  $("simbtn").disabled = m.classList.contains("limit");
   $("simwait").classList.remove("on");
 }
 
