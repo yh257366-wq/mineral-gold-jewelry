@@ -511,10 +511,13 @@ let sims = [];          // [{ simId, fileId, image }]
 let chosenSim = null;   // simId שנבחר לצירוף לבקשה
 let simBusy = false;
 
+function limitText(days) {
+  const when = days === 1 ? "בעוד יום" : days === 2 ? "בעוד יומיים" : days > 2 ? `בעוד ${days} ימים` : "בהמשך";
+  return `מכסת ההדמיות שלכם נוצלה במלואה. הדמיה נוספת תתאפשר ${when}. נשמח לקבל את בקשת העיצוב שלכם גם בלי הדמיה נוספת, להמשך עברו לשלב הבא. זקוקים להדמיות נוספות כבר עכשיו? פנו אלינו דרך "צור קשר" ונבדוק את הבקשה.`;
+}
 const SIM_ERRORS = {
   bad_contact: "יש להזין טלפון נייד תקין (05XXXXXXXX) ואימייל תקין.",
   bad_input: "נא לבחור סוג תכשיט, לכתוב הנחיות של 15 תווים לפחות, ולבחור עד " + SIM_MAX_COMPS + " רכיבים שונים.",
-  limit_user: "ניצלתם את מכסת ההדמיות לשבוע הנוכחי (3 הדמיות). אפשר להמשיך ולשלוח את הבקשה כרגיל.",
   limit_daily: "ההדמיות עמוסות כרגע. נסו שוב מחר, או שלחו את הבקשה בלי הדמיה.",
   off_topic: "ההדמיה מתאימה רק לתיאור שילוב הרכיבים בתכשיט. נסחו מחדש את ההנחיות בלי נושאים אחרים.",
   failed: "יצירת ההדמיה נכשלה. נסו שוב בעוד רגע. הניסיון לא נספר במכסה."
@@ -542,7 +545,7 @@ async function checkQuota() {
     if (r.ok) {
       const m = $("simmsg");
       m.className = "msg";
-      m.textContent = r.left > 0 ? `נותרו לכם ${r.left} הדמיות מתוך ${r.limit} לשבוע.` : SIM_ERRORS.limit_user;
+      m.textContent = r.left > 0 ? `נותרו לכם ${r.left} הדמיות מתוך ${r.limit} לשבוע.` : limitText(r.days);
       $("simbtn").disabled = r.left <= 0;
     }
   } catch (err) { console.error("Quota check failed:", err); }
@@ -578,7 +581,7 @@ async function makeSim() {
       skus
     });
     if (!r.ok) {
-      fail(SIM_ERRORS[r.error] || SIM_ERRORS.failed);
+      fail(r.error === "limit_user" ? limitText(r.days) : SIM_ERRORS[r.error] || SIM_ERRORS.failed);
     } else {
       sims.push({ simId: r.simId, fileId: r.fileId, url: r.url, image: r.image });
       chosenSim = r.simId;
