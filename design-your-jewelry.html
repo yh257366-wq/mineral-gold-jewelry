@@ -253,6 +253,13 @@ main{padding-top:6px}
   .stab{flex:0 0 auto;padding:2px 6px}
   .stab:not(.on){font-size:0;gap:0}
 }
+/* הפס התחתון משתלב בסוף הדף, וכפתור האיפוס בצד */
+.bar{position:sticky;bottom:0;margin:16px 0 24px;transition:background .25s,color .25s}
+.bar.end{background:transparent;color:var(--ink);border-top-color:var(--line)}
+.bar.end button.ghost{color:var(--ink)}
+main{padding-bottom:24px}
+.reset{width:fit-content;margin:24px 0 0;margin-inline-start:auto;border:none;background:none;color:var(--muted);text-decoration:underline;padding:4px;font-size:12px}
+.reset:hover{color:#b91c1c}
 </style>
 </head>
 <body>
@@ -306,7 +313,11 @@ main{padding-top:6px}
       </div>
       <label for="em">אימייל *</label>
       <input class="f" id="em" type="email" required>
-
+<label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;margin-top:16px">
+  <input type="checkbox" id="agree" required style="width:18px;height:18px;margin-top:2px;flex:0 0 auto">
+  <span>אני מאשר את <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a> של האתר *</span>
+</label>
+      
             <div class="sim" id="sim">
         <h3 class="serif">הדמיית התכשיט (לא חובה)</h3>
         <p class="hint">אחרי שבחרתם רכיבים, מילאתם סוג תכשיט, הנחיות, טלפון ואימייל, אפשר ליצור הדמיה להמחשה. מותר עד 3 הדמיות לשבוע. ההדמיה שתסמנו תצורף לבקשה.</p>
@@ -332,7 +343,12 @@ main{padding-top:6px}
   <button type="button" id="barbtn" onclick="document.getElementById('form-section').scrollIntoView({behavior:'smooth'})" disabled>לשליחת הבקשה</button>
 </div>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+<div id="bar-end" style="height:1px"></div>
+<script>
+new IntersectionObserver(([e]) => document.querySelector(".bar").classList.toggle("end", e.isIntersecting))
+  .observe(document.getElementById("bar-end"));
+</script>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
   <div class="mbox">
     <button class="close" type="button" onclick="closeZoom()" aria-label="סגירה והקטנה">✕</button>
     <img id="mimg" alt="">
@@ -869,6 +885,7 @@ function detailsError() {
   if ($("nm").value.trim().length < 2) return ["nm", "מלאו שם מלא."];
   if (!/^05\d{8}$/.test($("ph").value.trim())) return ["ph", "מלאו טלפון נייד תקין בן 10 ספרות."];
   if (!$("em").value.trim() || !$("em").checkValidity()) return ["em", "מלאו כתובת אימייל תקינה."];
+   if (!$("agree").checked) return ["agree", "יש לאשר את מדיניות הפרטיות כדי להמשיך."];
   return null;
 }
 
@@ -1040,6 +1057,7 @@ function save() {
   const data = { step, sel: [...selected], ref, chosen: chosenSim,
     sims: sims.map(s => ({ simId: s.simId, fileId: s.fileId, url: s.url })) };
   FIELDS.forEach(id => { data[id] = $(id).value; });
+    data.agree = $("agree").checked;
   try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { console.error(e); }
 }
 function restore() {
@@ -1047,6 +1065,7 @@ function restore() {
   if (!d) return;
   (d.sel || []).forEach(([sku, n]) => { if (byS(sku)) selected.set(sku, n); });
   FIELDS.forEach(id => { if (d[id]) $(id).value = d[id]; });
+    $("agree").checked = !!d.agree;
   ref = d.ref || null;
   sims = d.sims || [];
   chosenSim = d.chosen || null;
