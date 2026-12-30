@@ -4,15 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>מדיניות פרטיות | תכשיטי מינרל גולד</title>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:system-ui,sans-serif;background:#fcfbfa;color:#1c1917;line-height:1.75}
-main{max-width:720px;margin:0 auto;padding:24px 18px 48px}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;font-family:'Heebo',system-ui,sans-serif;background:#fcfbfa;color:#1c1917;line-height:1.75}
+main{width:100%;box-sizing:border-box;max-width:720px;margin:0 auto;padding:24px 18px 48px;flex:1}
+.top{position:sticky;top:0;z-index:10;background:#0b0a09;border-bottom:1px solid rgba(184,147,90,.6)}
+.top div{max-width:80rem;margin:0 auto;padding:0 16px;height:92px;display:flex;align-items:center;justify-content:space-between}
+.top img{height:76px;display:block}
+.top nav{display:flex;gap:40px;white-space:nowrap}
+.top nav a,.cart{color:#e7e0d4;text-decoration:none;font-size:14px;letter-spacing:.03em}
+.top nav a:hover,.cart:hover{color:#b8935a}
+.cart{position:relative;padding:8px}
+.cart svg{display:block}
+.cart span{position:absolute;top:-2px;right:-2px;width:20px;height:20px;border-radius:50%;background:#b8935a;color:#000;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+footer{background:#1c1917;color:#a8a29e;padding:48px 16px;text-align:center;font-size:12px}
+footer .box{max-width:28rem;margin:0 auto 24px;padding-bottom:24px;border-bottom:1px solid #292524;color:#78716c}
+footer strong{color:#d6d3d1}
+footer .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+footer .btns a{padding:10px 20px;border-radius:999px;border:1px solid #57534e;color:#e7e5e4;text-decoration:none}
+footer .btns a.gold{background:#b8935a;border-color:#b8935a;color:#000;font-weight:700}
+footer a{color:#e7e5e4}
+@media (max-width:559px){
+  .top div{flex-wrap:wrap;height:100px;align-content:center}
+  .top img{height:56px}
+  .top nav{order:3;width:100%;justify-content:center;gap:16px}
+}
 h1,h2{font-family:'Frank Ruhl Libre',serif;line-height:1.3}
 h2{font-size:1.2rem;margin:26px 0 6px}
-a{color:#7a5a24}
+main a{color:#7a5a24}
 </style>
 </head>
 <body>
+<header class="top">
+  <div>
+    <a href="index.html#gallery" aria-label="דף הבית של מינרל גולד"><img src="./images/logo.png" alt="תכשיטי מינרל גולד"></a>
+    <nav aria-label="ניווט ראשי">
+      <a href="index.html#gallery">הקולקציה</a>
+      <a href="index.html#about">אודות</a>
+      <a href="index.html#contact">צור קשר</a>
+      <a href="design-your-jewelry.html">עצבו תכשיט בעצמכם</a>
+    </nav>
+    <a class="cart" href="index.html#checkout" aria-label="צפייה בעגלת הקניות">
+      <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7z"/><path stroke-linecap="round" d="M9 7a3 3 0 016 0"/></svg>
+      <span id="count">0</span>
+    </a>
+  </div>
+</header>
 <main>
 <h1>מדיניות פרטיות</h1>
 <p>מדיניות זו מסבירה איזה מידע נאסף באתר תכשיטי מינרל גולד (mineral-gold.co.il) ומה נעשה בו. עדכון אחרון: 30/12/2026.</p>
@@ -29,19 +66,38 @@ a{color:#7a5a24}
 <p>לטיפול בהזמנות ובבקשות, לתיאום תשלום ומשלוח, לאימות כתובת האימייל, להגבלת מספר ההדמיות ולמענה לפניות.</p>
 
 <h2>ספקים חיצוניים</h2>
-<p>לצורך הפעלת האתר המידע עובר, לפי הצורך, דרך ספקים חיצוניים: שירותי Google (שמירת נתונים), EmailJS (שליחת דוא"ל), שירות אחסון תמונות, ספק הסליקה ומשלוחים. בעת יצירת הדמיה, ההנחיות והרכיבים שבחרתם נשלחים למודל בינה מלאכותית חיצוני. אין לכלול בהנחיות מידע אישי. ספקים אלו עשויים לשמור מידע בשרתים מחוץ לישראל.</p>
+<p>לצורך הפעלת האתר המידע עובר, לפי הצורך, דרך ספקים חיצוניים:</p>
+<ul>
+<li>Google: שמירת הנתונים ושליחת קוד האימות.</li>
+<li>EmailJS: שליחת דוא"ל.</li>
+<li>GitHub: אחסון האתר ותמונות המוצרים.</li>
+<li>Cloudinary: אחסון תמונות ההדמיה.</li>
+<li>SUMIT ו-UPay: סליקת התשלומים.</li>
+<li>חברות משלוחים: אספקת ההזמנה.</li>
+</ul>
+<p>בעת יצירת הדמיה, ההנחיות והרכיבים שבחרתם נשלחים למודל בינה מלאכותית חיצוני. אין לכלול בהנחיות מידע אישי. ספקים אלו עשויים לשמור מידע בשרתים מחוץ לישראל.</p>
 <p>איננו מוכרים את המידע ואיננו מעבירים אותו לצורכי פרסום של אחרים.</p>
 
 <h2>שמירה בדפדפן</h2>
-<p>האתר שומר בדפדפן שלכם (localStorage) את עגלת הקניות, את טיוטת העיצוב האישי ואת אישור אימות האימייל. אפשר למחוק אותם בכל עת דרך הגדרות הדפדפן. במחשב משותף מומלץ לעשות זאת בסיום.</p>
+<p>האתר שומר בדפדפן שלכם (localStorage) את עגלת הקניות, את טיוטת העיצוב האישי ואת אישור אימות האימייל (תקף ל-30 יום). אפשר למחוק אותם בכל עת דרך הגדרות הדפדפן. במחשב משותף מומלץ לעשות זאת בסיום.</p>
 
 <h2>משך השמירה ואבטחה</h2>
 <p>המידע נשמר כל עוד הוא נדרש לטיפול בהזמנה, לשירות ולחובות שבדין. אנו נוקטים אמצעים סבירים להגנה עליו, אך אין אפשרות להבטיח אבטחה מוחלטת.</p>
 
 <h2>הזכויות שלכם</h2>
 <p>אפשר לבקש לעיין במידע שנשמר עליכם, לתקן אותו או למחוק אותו, בכפוף לדין. לפנייה: <a href="mailto:info@mineral-gold.co.il">info@mineral-gold.co.il</a> או בטלפון 0583257366.</p>
-
-<p><a href="index.html">חזרה לאתר</a></p>
 </main>
+<footer>
+  <div class="box">
+    <p><strong>משלוחים ואחריות</strong><br>אספקה לכל חלקי הארץ.</p>
+    <p><strong>לכל שאלה או בקשה אנחנו כאן:</strong></p>
+    <p class="btns"><a class="gold" href="index.html#contact">פנייה דרך "צור קשר"</a><a href="mailto:info@mineral-gold.co.il">✉️ info@mineral-gold.co.il</a></p>
+    <p>ביטול עסקה אפשרי <strong>במקרים מסוימים בלבד, בהתאם לחוק הגנת הצרכן</strong>. <a href="index.html#returns">לפרטים: ביטול עסקה והחזרות</a></p>
+  </div>
+  <p>© 2026 תכשיטי מינרל גולד. כל הזכויות שמורות. תכשיטים בעבודת יד.</p>
+</footer>
+<script>
+try { document.getElementById("count").textContent = (JSON.parse(localStorage.getItem("mineral_silver_cart_v2")) || []).reduce((s, i) => s + i.quantity, 0); } catch (e) {}
+</script>
 </body>
 </html>
