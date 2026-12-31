@@ -115,7 +115,8 @@ input.f,select.f,textarea.f{width:100%;border:1px solid #d6d3d1;border-radius:12
 .sim h3{margin:0 0 4px;font-size:1.2rem}
 .simbtn{background:#0b0a09;color:var(--gold-light);border:1px solid var(--gold);border-radius:999px;padding:10px 24px;font-size:15px;font-weight:500}
 .simbtn:hover{background:#000}
-.simbtn:disabled{opacity:.5;cursor:wait}
+.simbtn:disabled{opacity:.5;cursor:not-allowed}
+.sim:has(.simwait.on) .simbtn:disabled{cursor:wait}
 .simgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:14px}
 .simcard{border:2px solid var(--line);border-radius:12px;padding:6px;background:#fff;text-align:center}
 .simcard.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
@@ -262,6 +263,8 @@ main{padding-top:6px}
 main{padding-bottom:24px}
 .reset{width:fit-content;margin:24px 0 0;margin-inline-start:auto;border:none;background:none;color:var(--muted);text-decoration:underline;padding:4px;font-size:12px}
 .reset:hover{color:#b91c1c}
+.bar button{transition:transform .2s}
+.bar.end button{transform:scale(1.25);font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.2)}
 </style>
 </head>
 <body>
@@ -1202,7 +1205,7 @@ function showDone(page) {
    תוספות: קטגוריות, חיצי הדפדפן, כפתורי הסרה, בחירת כמה הדמיות
    ===================================================================== */
 document.head.append(make("style", { textContent: `
-  .xbtn{margin-inline-start:auto;flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1px solid #b91c1c;background:#fff;color:#b91c1c;font-size:18px;line-height:1;cursor:pointer}
+  .xbtn{margin-inline-start:auto;flex:0 0 auto;border:none;background:none;color:#b91c1c;font-size:20px;line-height:1;padding:0 4px;cursor:pointer}
   .cat-title{grid-column:1/-1;font-family:'Frank Ruhl Libre',serif;text-align:center;font-size:1.25rem;margin:14px 0 0;border-bottom:1px solid var(--line);padding-bottom:4px}
 ` }));
 
